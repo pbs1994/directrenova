@@ -1,0 +1,18 @@
+{% from "_macros.html" import icon, picture %}
+<ul class="panels">
+  {% for s in services %}
+  <li class="panel{% if loop.first %} is-open{% endif %}">
+    <a href="/{{ s.slug }}/" class="panel-link">
+      {{ picture(s.cover, s.cover_alt, sizes="(max-width: 1000px) 100vw, 50vw", cls="panel-img") }}
+      <span class="panel-shade" aria-hidden="true"></span>
+      <span class="panel-num" aria-hidden="true"><span class="swatch sw-{{ s.color }}"></span></span>
+      <span class="panel-vert" aria-hidden="true">{{ s.name }}</span>
+      <span class="panel-body">
+        <span class="panel-title">{{ s.name }}</span>
+        <span class="panel-text">{{ s.summary }}</span>
+        <span class="panel-go">Voir le service {{ icon("arrow") }}</span>
+      </span>
+    </a>
+  </li>
+  {% endfor %}
+</ul>

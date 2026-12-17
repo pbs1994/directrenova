@@ -9,86 +9,19 @@
 {%- elif name == "pin" -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
 {%- elif name == "mail" -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
 {%- elif name == "clock" -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+{%- elif name == "pause" -%}<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+{%- elif name == "play" -%}<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg>
+{%- elif name == "camera" -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></svg>
+{%- elif name == "plus" -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+{%- elif name == "house" -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg>
+{%- elif name == "flat" -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/></svg>
+{%- elif name == "office" -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="1"/><path d="M8 7V4h8v3M3 12h18"/></svg>
 {%- endif -%}
 {%- endmacro %}
+
+{% macro svc_icon(paths) -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ paths|safe }}</svg>{%- endmacro %}
 
 {% macro picture(name, alt, sizes="(max-width: 920px) 100vw, 50vw", cls="", loading="lazy", extra="") -%}
 <img src="/assets/img/chantiers/{{ name }}-800.webp" srcset="/assets/img/chantiers/{{ name }}-800.webp 800w, /assets/img/chantiers/{{ name }}-1600.webp 1600w" sizes="{{ sizes }}" alt="{{ alt }}" {% if cls %}class="{{ cls }}" {% endif %}loading="{{ loading }}" decoding="async" {{ extra|safe }}>
 {%- endmacro %}
 
-{% macro compare(before, after, alt_before, alt_after, caption, intro=False, loading="lazy") -%}
-<figure class="mt-0" style="margin:0">
-  <div class="compare"{% if intro %} data-intro{% endif %}>
-    {{ picture(before, alt_before, loading=loading) }}
-    {{ picture(after, alt_after, cls="after", loading=loading) }}
-    <span class="compare-line"></span>
-    <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Glisser pour comparer : pendant les travaux, à gauche ; après, à droite">
-    <span class="compare-handle"><img src="/assets/img/logo-mark.svg" alt="" width="30" height="37"></span>
-    <span class="compare-tag before">Pendant</span>
-    <span class="compare-tag after-tag">Après</span>
-  </div>
-  <figcaption class="compare-caption">{{ caption }}</figcaption>
-</figure>
-{%- endmacro %}
-
-{% macro quote_form(services) -%}
-<form id="quote-form" class="form-panel" action="/contact.php" method="post" novalidate>
-  <div class="progress" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-  <p class="progress-label" aria-live="polite">Étape 1 sur 4 : Travaux</p>
-
-  <fieldset class="fstep">
-    <legend>Quels travaux envisagez-vous ?</legend>
-    <p class="hint">Plusieurs choix possibles.</p>
-    <div class="chips">
-      {% for s in services %}<label class="chip"><input type="checkbox" name="travaux[]" value="{{ s.short }}"><span class="swatch sw-{{ s.color }}"></span>{{ s.short }}</label>
-      {% endfor %}<label class="chip"><input type="checkbox" name="travaux[]" value="Rénovation complète"><span class="swatch sw-ink"></span>Rénovation complète</label>
-    </div>
-  </fieldset>
-
-  <fieldset class="fstep" hidden>
-    <legend>Quelles pièces sont concernées ?</legend>
-    <p class="hint">Une estimation de surface suffit.</p>
-    <div class="chips">
-      {% for p in ["Salon / séjour", "Chambre", "Cuisine", "Salle de bains", "WC", "Entrée / couloir", "Escalier", "Combles", "Bureau / local pro", "Logement entier"] %}<label class="chip"><input type="checkbox" name="pieces[]" value="{{ p }}">{{ p }}</label>
-      {% endfor %}
-    </div>
-    <div class="range-out"><label class="field-label" for="q-surface">Surface approximative</label><output for="q-surface">30 m²</output></div>
-    <input class="surface" id="q-surface" type="range" name="surface" min="5" max="150" step="5" value="30">
-  </fieldset>
-
-  <fieldset class="fstep" hidden>
-    <legend>Quand et où ?</legend>
-    <p class="hint">Pour organiser la visite sur place.</p>
-    <span class="field-label" id="delai-label">Début des travaux souhaité</span>
-    <div class="chips" role="radiogroup" aria-labelledby="delai-label">
-      {% for d in ["Dès que possible", "Dans 1 à 3 mois", "Dans plus de 3 mois", "Je me renseigne"] %}<label class="chip"><input type="radio" name="delai" value="{{ d }}"{% if loop.first %} checked{% endif %}>{{ d }}</label>
-      {% endfor %}
-    </div>
-    <div class="fields">
-      <div class="field"><label for="q-cp">Code postal</label><input id="q-cp" name="code_postal" inputmode="numeric" autocomplete="postal-code" maxlength="5" required></div>
-      <div class="field"><label for="q-ville">Commune <span class="opt">(facultatif)</span></label><input id="q-ville" name="commune" autocomplete="address-level2"></div>
-    </div>
-  </fieldset>
-
-  <fieldset class="fstep" hidden>
-    <legend>Vos coordonnées</legend>
-    <p class="hint">Nous vous rappelons pour convenir d'une visite.</p>
-    <div class="fields">
-      <div class="field"><label for="q-prenom">Prénom</label><input id="q-prenom" name="prenom" autocomplete="given-name" required></div>
-      <div class="field"><label for="q-nom">Nom</label><input id="q-nom" name="nom" autocomplete="family-name" required></div>
-      <div class="field"><label for="q-tel">Téléphone</label><input id="q-tel" name="telephone" type="tel" autocomplete="tel" required></div>
-      <div class="field"><label for="q-email">E-mail <span class="opt">(facultatif)</span></label><input id="q-email" name="email" type="email" autocomplete="email"></div>
-      <div class="field full"><label for="q-msg">Description du projet <span class="opt">(facultatif)</span></label><textarea id="q-msg" name="message" placeholder="État actuel, finitions souhaitées, contraintes d'accès…"></textarea></div>
-    </div>
-    <div class="hp" aria-hidden="true"><label for="q-site">Ne pas remplir</label><input id="q-site" name="site_web" tabindex="-1" autocomplete="off"></div>
-    <p class="form-legal">Vos données servent uniquement à traiter votre demande. Voir la <a class="link" href="/politique-de-confidentialite/">politique de confidentialité</a>.</p>
-  </fieldset>
-
-  <div class="form-status" role="alert"></div>
-  <div class="form-nav">
-    <button type="button" class="btn btn-line" data-prev hidden>Retour</button>
-    <button type="button" class="btn btn-ink" data-next style="margin-left:auto">Continuer</button>
-    <button type="submit" class="btn btn-red" hidden style="margin-left:auto">Envoyer ma demande</button>
-  </div>
-</form>
-{%- endmacro %}

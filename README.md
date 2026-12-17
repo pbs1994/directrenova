@@ -5,7 +5,8 @@
 ## Структура
 
 - `templates/` — шаблоны Jinja2 (общий каркас `base.html`, страницы, блоки `_*.html`)
-- `build.py` — все тексты и данные (услуги, коммуны, отзывы) + сборка в `public/`
+- `content.py` — все тексты и данные (услуги, коммуны с индексами и координатами, отзывы, FAQ)
+- `build.py` — сборка в `public/` (в т.ч. SVG-карта зон, schema.org)
 - `assets/` — CSS, JS, шрифт Bricolage Grotesque (self-hosted), логотип SVG, фото объектов (WebP 800/1600)
 - `static/` — `.htaccess` (HTTPS/www, 301 со старых адресов Wix), `.ovhconfig` (PHP 8.3), `contact.php`, robots, favicons
 - `public/` — **готовый сайт**, его содержимое загружается в папку `www/` на OVH
@@ -22,7 +23,7 @@ cd public && python3 -m http.server 8765   # http://localhost:8765
 
 Загрузить содержимое `public/` (включая скрытые `.htaccess` и `.ovhconfig`) в `www/` по FTP/SFTP.
 
-Форма: `contact.php` отправляет письмо через `mail()` на directrenova@hotmail.com.
+Форма: `contact.php` отправляет письмо через `mail()` на directrenova@hotmail.com; до 6 фото во вложениях (сжимаются в браузере до 1600 px).
 - Адрес отправителя `site@directrenova.com` должен существовать на OVH (ящик или алиас), иначе письма могут попадать в спам.
 - Подозрительные заявки не отклоняются, а помечаются `[Spam probable]` в теме письма.
 - Cloudflare Turnstile (опционально): создать `www/contact-config.php` с `<?php return ['turnstile' => 'SECRET'];` и добавить виджет в форму.

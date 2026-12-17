@@ -1,0 +1,9 @@
+{% from "_macros.html" import icon %}
+<div class="faq">
+  {% for q, a in faq %}
+  <details class="faq-item"{% if loop.first %} open{% endif %}>
+    <summary><span>{{ q }}</span><span class="faq-plus" aria-hidden="true">{{ icon("plus") }}</span></summary>
+    <div class="faq-a"><p>{{ a }}</p></div>
+  </details>
+  {% endfor %}
+</div>

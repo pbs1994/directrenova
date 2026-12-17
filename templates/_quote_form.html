@@ -1,0 +1,120 @@
+{% from "_macros.html" import icon, svc_icon %}
+<form id="quote-form" class="qf" action="/contact.php" method="post" enctype="multipart/form-data" novalidate data-step="0">
+  <ol class="qf-steps" aria-label="Étapes de la demande">
+    {% for st in ["Travaux", "Logement", "Délai et lieu", "Coordonnées"] %}
+    <li><button type="button" class="qf-step-btn" data-goto="{{ loop.index0 }}"{% if not loop.first %} disabled{% endif %}><span class="qf-n">{{ loop.index }}</span><span class="qf-step-name">{{ st }}</span></button></li>
+    {% endfor %}
+  </ol>
+  <div class="qf-bar" aria-hidden="true"><span></span></div>
+
+  <div class="qf-body">
+    <div class="qf-main">
+      <p class="qf-status visually-hidden" aria-live="polite">Étape 1 sur 4 : Travaux</p>
+
+      <!-- 1. Travaux -->
+      <fieldset class="qf-panel">
+        <legend>Quels travaux envisagez-vous ?</legend>
+        <p class="qf-hint">Cochez tout ce qui concerne votre projet.</p>
+        <div class="tiles">
+          {% for s in services %}
+          <label class="tile">
+            <input type="checkbox" name="travaux[]" value="{{ s.short }}" data-label="{{ s.name }}">
+            <span class="tile-ico c-{{ s.color }}">{{ svc_icon(s.icon) }}</span>
+            <span class="tile-name">{{ s.name }}</span>
+            <span class="tile-check">{{ icon("check") }}</span>
+          </label>
+          {% endfor %}
+          <label class="tile">
+            <input type="checkbox" name="travaux[]" value="Rénovation complète" data-label="Rénovation complète">
+            <span class="tile-ico c-ink">{{ svc_icon(complete_icon) }}</span>
+            <span class="tile-name">Rénovation complète</span>
+            <span class="tile-check">{{ icon("check") }}</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- 2. Logement -->
+      <fieldset class="qf-panel" hidden>
+        <legend>Parlez-nous du logement.</legend>
+        <p class="qf-hint">Une estimation suffit, nous mesurons lors de la visite.</p>
+        <span class="qf-label" id="bien-label">Type de bien</span>
+        <div class="tiles tiles-3" role="radiogroup" aria-labelledby="bien-label">
+          {% for v, ic in [("Maison", "house"), ("Appartement", "flat"), ("Local professionnel", "office")] %}
+          <label class="tile tile-sm"><input type="radio" name="bien" value="{{ v }}"{% if loop.first %} checked{% endif %}><span class="tile-ico">{{ icon(ic) }}</span><span class="tile-name">{{ v }}</span><span class="tile-check">{{ icon("check") }}</span></label>
+          {% endfor %}
+        </div>
+        <span class="qf-label" id="pieces-label">Pièces concernées <span class="opt">(facultatif)</span></span>
+        <div class="chips" role="group" aria-labelledby="pieces-label">
+          {% for p in ["Salon / séjour", "Chambre", "Cuisine", "Salle de bains", "WC", "Entrée / couloir", "Escalier", "Combles", "Bureau", "Logement entier"] %}<label class="chip"><input type="checkbox" name="pieces[]" value="{{ p }}">{{ p }}</label>
+          {% endfor %}
+        </div>
+        <div class="surface-head"><label class="qf-label" for="q-surface">Surface à rénover</label><output for="q-surface" class="surface-out">30 m²</output></div>
+        <input class="surface" id="q-surface" type="range" name="surface" min="5" max="150" step="5" value="30" aria-valuetext="30 mètres carrés">
+        <div class="surface-ticks" aria-hidden="true"><span>5 m²</span><span>50</span><span>100</span><span>150 m² et +</span></div>
+      </fieldset>
+
+      <!-- 3. Délai et lieu -->
+      <fieldset class="qf-panel" hidden>
+        <legend>Quand et où ?</legend>
+        <p class="qf-hint">Pour organiser la visite sur place.</p>
+        <span class="qf-label" id="delai-label">Début des travaux souhaité</span>
+        <div class="tiles tiles-4" role="radiogroup" aria-labelledby="delai-label">
+          {% for d, sub in [("Dès que possible", "Projet prêt"), ("Dans 1 à 3 mois", "À planifier"), ("Dans plus de 3 mois", "Projet à venir"), ("Je me renseigne", "Pas de date")] %}
+          <label class="tile tile-sm tile-text"><input type="radio" name="delai" value="{{ d }}"{% if loop.first %} checked{% endif %}><span class="tile-name">{{ d }}</span><span class="tile-sub">{{ sub }}</span><span class="tile-check">{{ icon("check") }}</span></label>
+          {% endfor %}
+        </div>
+        <div class="fields">
+          <div class="field"><label for="q-cp">Code postal du chantier</label><input id="q-cp" name="code_postal" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="77240" required></div>
+          <div class="field"><label for="q-ville">Commune</label><input id="q-ville" name="commune" autocomplete="address-level2" list="q-ville-list"><datalist id="q-ville-list"></datalist></div>
+        </div>
+        <div class="cp-result" aria-live="polite"></div>
+      </fieldset>
+
+      <!-- 4. Coordonnées -->
+      <fieldset class="qf-panel" hidden>
+        <legend>Comment vous joindre ?</legend>
+        <p class="qf-hint">Nous vous rappelons pour fixer la visite. Rien n'est transmis à des tiers.</p>
+        <div class="fields">
+          <div class="field"><label for="q-prenom">Prénom</label><input id="q-prenom" name="prenom" autocomplete="given-name" required></div>
+          <div class="field"><label for="q-nom">Nom</label><input id="q-nom" name="nom" autocomplete="family-name" required></div>
+          <div class="field"><label for="q-tel">Téléphone</label><input id="q-tel" name="telephone" type="tel" autocomplete="tel" placeholder="06 12 34 56 78" required></div>
+          <div class="field"><label for="q-email">E-mail <span class="opt">(facultatif)</span></label><input id="q-email" name="email" type="email" autocomplete="email"></div>
+        </div>
+        <span class="qf-label" id="rappel-label">Meilleur moment pour vous appeler <span class="opt">(facultatif)</span></span>
+        <div class="chips" role="group" aria-labelledby="rappel-label">
+          {% for r in ["Matin", "Midi", "Après-midi", "Soir", "Week-end"] %}<label class="chip"><input type="checkbox" name="rappel[]" value="{{ r }}">{{ r }}</label>
+          {% endfor %}
+        </div>
+        <div class="field"><label for="q-msg">Votre projet en quelques mots <span class="opt">(facultatif)</span></label><textarea id="q-msg" name="message" rows="4" placeholder="État actuel, finitions souhaitées, contraintes d'accès…"></textarea></div>
+        <div class="drop">
+          <input id="q-photos" type="file" name="photos[]" accept="image/*" multiple class="drop-input">
+          <label for="q-photos" class="drop-zone">{{ icon("camera") }}<span><strong>Ajouter des photos</strong> <span class="opt">(facultatif, 6 au plus)</span><br><span class="muted">Les photos des pièces nous aident à préparer la visite.</span></span></label>
+          <ul class="drop-list" aria-live="polite"></ul>
+        </div>
+        <div class="hp" aria-hidden="true"><label for="q-site">Ne pas remplir</label><input id="q-site" name="site_web" tabindex="-1" autocomplete="off"></div>
+        <p class="qf-legal">Vos données servent uniquement à traiter votre demande. Voir la <a class="link" href="/politique-de-confidentialite/">politique de confidentialité</a>.</p>
+      </fieldset>
+
+      <div class="qf-error" role="alert"></div>
+      <div class="qf-nav">
+        <button type="button" class="btn btn-line" data-prev hidden>{{ icon("left") }} Retour</button>
+        <button type="button" class="btn btn-ink" data-next>Continuer {{ icon("right") }}</button>
+        <button type="submit" class="btn btn-red" hidden>Envoyer ma demande</button>
+      </div>
+    </div>
+
+    <aside class="qf-recap" aria-label="Récapitulatif de votre demande">
+      <h3>Votre demande</h3>
+      <dl>
+        <div data-r="0"><dt>Travaux</dt><dd data-recap="travaux">À choisir</dd><button type="button" data-goto="0">Modifier</button></div>
+        <div data-r="1"><dt>Logement</dt><dd data-recap="logement">Maison, 30 m²</dd><button type="button" data-goto="1" disabled>Modifier</button></div>
+        <div data-r="2"><dt>Délai et lieu</dt><dd data-recap="lieu">Dès que possible</dd><button type="button" data-goto="2" disabled>Modifier</button></div>
+      </dl>
+      <ul class="qf-assure">
+        <li>{{ icon("check") }} Visite et devis gratuits</li>
+        <li>{{ icon("check") }} Sans engagement</li>
+        <li>{{ icon("check") }} Un seul interlocuteur</li>
+      </ul>
+    </aside>
+  </div>
+</form>

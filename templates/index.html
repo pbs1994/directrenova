@@ -1,81 +1,96 @@
 {% extends "base.html" %}
-{% from "_macros.html" import icon, picture, compare, quote_form %}
+{% from "_macros.html" import icon, picture %}
 {% block main %}
 <section class="hero">
   <div class="wrap hero-grid">
-    <div>
-      <h1><span class="line">Votre intérieur</span> <span class="line">rénové de A à Z.</span></h1>
+    <div class="hero-text">
+      <h1 class="split"><span class="ln"><span>Votre intérieur</span></span> <span class="ln"><span>rénové de A à Z.</span></span></h1>
       <p class="lead">Salle de bains, peinture, cloisons, sols : DirectRenova prend en charge votre rénovation intérieure du début à la fin, avec un seul interlocuteur. En Seine-et-Marne, Essonne et Val-de-Marne.</p>
       <div class="hero-actions">
         <a class="btn btn-red" href="#devis">Demander un devis gratuit</a>
         <a class="btn btn-line" href="tel:+33760179824">{{ icon("phone") }} 07 60 17 98 24</a>
       </div>
       <ul class="facts">
-        <li><strong>4,9/5 <span class="stars" aria-hidden="true">★★★★★</span></strong><span>18 avis Google</span></li>
-        <li><strong>Gratuit</strong><span>Visite et devis</span></li>
-        <li><strong>77, 91, 94</strong><span>{{ communes|length }} communes desservies</span></li>
+        <li><strong><span data-count="4.9" data-decimals="1">4,9</span>/5</strong><span>18 avis Google</span></li>
+        <li><strong data-count="6">6</strong><span>métiers coordonnés</span></li>
+        <li><strong data-count="{{ communes|length }}">{{ communes|length }}</strong><span>communes desservies</span></li>
       </ul>
     </div>
-    {{ compare("sdb-avant", "sdb-apres", "Salle de bains sous combles en cours de rénovation : pose de la baignoire et du meuble vasque", "La même salle de bains terminée : baignoire, meuble vasque bois, faïence grise et sol imitation parquet", "Salle de bains sous combles. Faites glisser pour comparer.", intro=True, loading="eager") }}
+
+    <figure class="show" aria-roledescription="carrousel" aria-label="Chantiers terminés">
+      <div class="show-frame">
+        {% for s in slides %}
+        <div class="show-slide{% if loop.first %} is-active{% endif %}" data-svc="{{ s.svc }}" aria-hidden="{{ 'false' if loop.first else 'true' }}">
+          {{ picture(s.img, s.alt, sizes="(max-width: 920px) 100vw, 46vw", loading="eager" if loop.first else "lazy", extra='fetchpriority="high"' if loop.first else '') }}
+        </div>
+        {% endfor %}
+        <span class="show-wipe" aria-hidden="true"></span>
+      </div>
+      <figcaption class="show-bar">
+        <div class="show-caption" aria-live="polite"><span class="show-svc">{{ slides[0].svc }}</span><span class="show-label">{{ slides[0].label }}</span></div>
+        <div class="show-ctrl">
+          {% for s in slides %}<button type="button" class="show-dot{% if loop.first %} is-active{% endif %}" aria-label="Photo {{ loop.index }} : {{ s.label }}" data-i="{{ loop.index0 }}"><span></span></button>{% endfor %}
+          <button type="button" class="show-pause" aria-label="Mettre en pause le défilement">{{ icon("pause") }}{{ icon("play") }}</button>
+        </div>
+      </figcaption>
+    </figure>
   </div>
 </section>
 
-<section class="section band-white" id="services" aria-labelledby="services-title">
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    {% for _ in range(2) %}<div class="ticker-group">{% for t in ["Peinture", "Enduits et lissage", "Plaques de plâtre", "Isolation intérieure", "Salles de bains", "Carrelage", "Parquet", "Cuisines", "Combles", "Cloisons et verrières"] %}<span>{{ t }}</span><i></i>{% endfor %}</div>{% endfor %}
+  </div>
+</div>
+
+<section class="section" id="services" aria-labelledby="services-title">
   <div class="wrap">
     <div class="section-head">
       <h2 id="services-title">Six métiers, un seul interlocuteur.</h2>
-      <p>Peinture, plâtrerie, sols, salles de bains, cuisines, création de pièces : nos artisans prennent en charge l'ensemble du chantier, de la préparation aux finitions.</p>
+      <p>Chaque prestation peut être réalisée seule ou dans le cadre d'une rénovation complète, de la préparation aux finitions.</p>
     </div>
-    <div class="services">
-      <ul class="service-list">
-        {% for s in services %}
-        <li>
-          <a class="service-link{% if loop.first %} is-active{% endif %}" href="/{{ s.slug }}/">
-            <span class="swatch sw-{{ s.color }}"></span>
-            <div><h3>{{ s.name }}</h3><p>{{ s.summary }}</p></div>
-            <span class="go">{{ icon("arrow") }}</span>
-            {{ picture(s.cover, s.cover_alt, sizes="100vw", cls="service-thumb") }}
-          </a>
-        </li>
-        {% endfor %}
-      </ul>
-      <figure class="service-visual" style="margin:0" aria-hidden="true">
-        {% for s in services %}{{ picture(s.cover, "", sizes="40vw", cls="is-active" if loop.first else "", extra='data-caption="' ~ s.cover_alt ~ '"') }}
-        {% endfor %}
-        <figcaption>{{ services[0].cover_alt }}</figcaption>
-      </figure>
-    </div>
+    {% include "_panels.html" %}
   </div>
 </section>
 
-<section class="section band-ink" aria-labelledby="process-title">
-  <div class="wrap">
-    <div class="section-head">
+<section class="section band-ink process" aria-labelledby="process-title">
+  <div class="wrap process-grid">
+    <div class="process-aside">
       <h2 id="process-title">Comment se déroule un chantier.</h2>
-      <p>Quatre étapes, un contact unique du premier appel à la remise des clés.</p>
+      <p class="muted">Quatre étapes, un contact unique du premier appel à la remise des clés.</p>
+      <div class="process-counter" aria-hidden="true"><span class="pc-now">1</span><span class="pc-sep">/</span><span>4</span></div>
     </div>
     <ol class="steps">
       {% for st in steps %}
-      <li><span class="step-num">{{ loop.index }}</span><div><h3>{{ st.t }}</h3><p>{{ st.d }}</p></div></li>
+      <li class="step{% if loop.first %} is-active{% endif %}"><span class="step-num">{{ loop.index }}</span><div><h3>{{ st.t }}</h3><p>{{ st.d }}</p></div></li>
       {% endfor %}
     </ol>
-    <div class="promise">
-      {% for p in promises %}<div><h3>{{ p.t }}</h3><p>{{ p.d }}</p></div>{% endfor %}
-    </div>
+  </div>
+  <div class="wrap promise">
+    {% for p in promises %}<div><span class="promise-mark sw-{{ ['red','yellow','blue','white'][loop.index0] }}"></span><h3>{{ p.t }}</h3><p>{{ p.d }}</p></div>{% endfor %}
   </div>
 </section>
 
 <section class="section" aria-labelledby="real-title">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head section-head-row">
       <h2 id="real-title">Chantiers récents.</h2>
-      <p>Photos prises sur nos chantiers, sans retouche. <a class="link" href="/realisations/">Voir toutes les réalisations</a></p>
-    </div>
-    <div class="mosaic">
-      {% for m in mosaic %}<a href="/realisations/">{{ picture(m.img, m.alt, sizes="(max-width: 760px) 50vw, 40vw") }}<span>{{ m.label }}</span></a>
-      {% endfor %}
+      <div class="rail-ctrl">
+        <a class="link" href="/realisations/">Toutes les réalisations</a>
+        <button type="button" class="rail-btn" data-dir="-1" aria-label="Photos précédentes">{{ icon("left") }}</button>
+        <button type="button" class="rail-btn" data-dir="1" aria-label="Photos suivantes">{{ icon("right") }}</button>
+      </div>
     </div>
   </div>
+  <div class="rail" tabindex="0" aria-label="Photos de chantiers, faire défiler horizontalement">
+    {% for c in carousel %}
+    <a class="rail-item" href="/{{ c.slug }}/" draggable="false">
+      {{ picture(c.img, c.alt, sizes="(max-width: 700px) 80vw, 30vw", extra='draggable="false"') }}
+      <span class="rail-cap"><b>{{ c.label }}</b>{{ c.alt }}</span>
+    </a>
+    {% endfor %}
+  </div>
+  <div class="wrap"><div class="rail-progress" aria-hidden="true"><span></span></div></div>
 </section>
 
 <section class="section band-white" aria-labelledby="avis-title">
@@ -83,38 +98,35 @@
     <div class="reviews-head">
       <h2 id="avis-title">Ce qu'en disent nos clients.</h2>
       <div class="rating">
-        <span class="rating-score">4,9<small>/5</small></span>
+        <span class="rating-score"><span data-count="4.9" data-decimals="1">4,9</span><small>/5</small></span>
         <div><span class="stars" aria-hidden="true">★★★★★</span><p>18 avis sur Google</p></div>
       </div>
     </div>
     <div class="reviews">
       {% for r in reviews %}
-      <figure class="review"><blockquote>{{ r.text }}</blockquote><figcaption>{{ r.name }} <span class="stars" aria-label="5 étoiles sur 5">★★★★★</span></figcaption></figure>
+      <figure class="review"><blockquote>{{ r.text }}</blockquote><figcaption><span class="avatar" aria-hidden="true">{{ r.name[0] }}</span>{{ r.name }} <span class="stars" aria-label="5 étoiles sur 5">★★★★★</span></figcaption></figure>
       {% endfor %}
     </div>
   </div>
 </section>
 
-<section class="section" aria-labelledby="zones-title">
-  <div class="wrap zones">
-    <div>
-      <h2 id="zones-title">Intervenons-nous chez vous ?</h2>
-      <p class="lead" style="margin-top:20px">Basés à Cesson, nous intervenons en Seine-et-Marne et dans les secteurs voisins de l'Essonne et du Val-de-Marne.</p>
-      {% include "_checker.html" %}
-    </div>
-    {% include "_depts.html" %}
+{% include "_zones.html" %}
+
+<section class="section band-white" aria-labelledby="faq-title">
+  <div class="wrap faq-grid">
+    <h2 id="faq-title">Questions fréquentes.</h2>
+    {% include "_faq.html" %}
   </div>
 </section>
 
-<section class="section band-white" id="devis" aria-labelledby="devis-title">
-  <div class="wrap quote">
-    <div class="quote-aside">
+<section class="section quote-section" id="devis" aria-labelledby="devis-title">
+  <div class="wrap">
+    <div class="section-head">
       <h2 id="devis-title">Décrivez votre projet.</h2>
-      <p class="lead" style="margin-top:20px">Quatre questions, une minute. Nous vous rappelons pour fixer une visite et établir un devis détaillé, gratuit et sans engagement.</p>
-      {% include "_contact_lines.html" %}
+      <p>Quatre étapes, une minute. Nous vous rappelons pour fixer une visite et établir un devis détaillé, gratuit et sans engagement. Vous préférez parler ? <a class="link" href="tel:+33760179824">07 60 17 98 24</a></p>
     </div>
-    {{ quote_form(services) }}
+    {% include "_quote_form.html" %}
   </div>
 </section>
 {% endblock %}
-{% block scripts %}<script>window.DR_COMMUNES={{ communes_json|safe }};</script>{% endblock %}
+{% block scripts %}<script>window.DR_COMMUNES={{ communes_json }};</script>{% endblock %}

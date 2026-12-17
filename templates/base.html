@@ -1,7 +1,8 @@
 {% from "_macros.html" import icon %}<!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="no-js">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.className="js";</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ page.title }}</title>
 <meta name="description" content="{{ page.description }}">
@@ -22,6 +23,7 @@
 <link rel="stylesheet" href="/assets/css/site.css?v={{ site.version }}">
 {% block head %}{% endblock %}
 <script type="application/ld+json">{{ site.schema|safe }}</script>
+{% if page.extra_schema %}<script type="application/ld+json">{{ page.extra_schema|safe }}</script>{% endif %}
 {% if page.breadcrumbs %}<script type="application/ld+json">{{ page.breadcrumb_schema|safe }}</script>{% endif %}
 </head>
 <body>
@@ -44,7 +46,7 @@
           </ul>
         </li>
         <li><a href="/realisations/"{% if page.path == "/realisations/" %} aria-current="page"{% endif %}>Réalisations</a></li>
-        <li><a href="/zones-d-intervention/"{% if page.path == "/zones-d-intervention/" %} aria-current="page"{% endif %}>Zones d'intervention</a></li>
+        <li><a href="/a-propos/"{% if page.path == "/a-propos/" %} aria-current="page"{% endif %}>À propos</a></li>
         <li><a href="/contact/"{% if page.path == "/contact/" %} aria-current="page"{% endif %}>Contact</a></li>
       </ul>
       <div class="nav-mobile-cta">
@@ -81,7 +83,7 @@
         <h2>Entreprise</h2>
         <ul>
           <li><a href="/realisations/">Réalisations</a></li>
-          <li><a href="/zones-d-intervention/">Zones d'intervention</a></li>
+          <li><a href="/a-propos/">À propos</a></li>
           <li><a href="/contact/">Contact et devis</a></li>
         </ul>
       </div>
