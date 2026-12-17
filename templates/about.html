@@ -1,82 +1,47 @@
 {% extends "base.html" %}
 {% from "_macros.html" import icon, picture %}
 {% block main %}
-<section class="page-hero about-hero">
+<section class="page-hero">
   <div class="wrap">
     {% include "_crumbs.html" %}
-    <div class="about-head">
-      <h1 class="split"><span class="ln"><span>Une entreprise,</span></span> <span class="ln"><span>un interlocuteur.</span></span></h1>
-      <div>
-        <p class="lead">DirectRenova est une entreprise de rénovation intérieure basée à Cesson, en Seine-et-Marne, dirigée par Gaspar Pastor Calderon.</p>
-        <p class="muted">Nous intervenons chez les particuliers et les professionnels du 77, du 91 et du 94.</p>
+    <div class="founder">
+      <figure class="founder-photo">
+        <img src="/assets/img/equipe/gaspar-pastor.webp" width="493" height="740" alt="Gaspar Pastor Calderon, fondateur de DirectRenova" loading="eager" decoding="async">
+      </figure>
+      <div class="founder-text">
+        <h1>À propos de DirectRenova</h1>
+        <p class="lead">DirectRenova est une entreprise de rénovation intérieure basée à Cesson, en Seine-et-Marne, fondée et dirigée par Gaspar Pastor Calderon.</p>
+        <p>Nous accompagnons particuliers et professionnels dans toute la Seine-et-Marne, l'Essonne et le Val-de-Marne. Le même interlocuteur établit le devis, coordonne les travaux et vous remet le chantier terminé.</p>
+        <ul class="founder-list">
+          <li>{{ icon("check") }}Visite sur place et devis détaillé</li>
+          <li>{{ icon("check") }}Coordination des corps de métier</li>
+          <li>{{ icon("check") }}Présence sur le chantier jusqu'à la réception</li>
+        </ul>
+        <div class="hero-actions">
+          <a class="btn btn-accent" href="/contact/#devis">Demander un devis</a>
+          <a class="btn btn-ghost" href="tel:+33760179824">{{ icon("phone") }} 07 60 17 98 24</a>
+        </div>
       </div>
     </div>
   </div>
-  <div class="about-strip">
-    {% for im, alt in [("peinture-plafond", "Peinture d'un plafond au rouleau"), ("sdb-avant", "Pose d'un meuble vasque"), ("rails-cloison", "Montage d'une cloison"), ("carrelage-pose", "Pose de carrelage"), ("enduit-bandes-placo", "Bandes et enduit sur plaques de plâtre")] %}
-    <figure class="reveal" style="--d:{{ loop.index0 * 90 }}ms">{{ picture(im, alt, sizes="(max-width: 700px) 60vw, 22vw", loading="eager") }}</figure>
-    {% endfor %}
-  </div>
 </section>
 
-<section class="section band-white" aria-labelledby="figures-title">
+<section class="section soft" aria-labelledby="why-title">
   <div class="wrap">
-    <h2 id="figures-title" class="visually-hidden">En chiffres</h2>
-    <ul class="figures">
-      <li><strong><span data-count="4.9" data-decimals="1">4,9</span>/5</strong><a class="g-link" href="{{ site.google }}" target="_blank" rel="noopener">Note moyenne sur 18 avis Google</a></li>
-      <li><strong data-count="6">6</strong><span>Métiers de la rénovation intérieure</span></li>
-      <li><strong data-count="3">3</strong><span>Départements : 77, 91 et 94</span></li>
-      <li><strong data-count="{{ communes|length }}">{{ communes|length }}</strong><span>Communes desservies autour de Cesson</span></li>
+    <div class="head"><h2 id="why-title">Pourquoi choisir DirectRenova ?</h2></div>
+    <ul class="why">
+      {% for p in promises %}<li><span class="why-ico">{{ icon(p.i) }}</span><h3>{{ p.t }}</h3><p>{{ p.d }}</p></li>{% endfor %}
     </ul>
   </div>
 </section>
 
-<section class="section" aria-labelledby="founder-title">
-  <div class="wrap founder">
-    <figure class="founder-photo">
-      <img src="/assets/img/equipe/gaspar-pastor.webp" width="493" height="740" alt="Gaspar Pastor Calderon, fondateur de DirectRenova" loading="lazy" decoding="async">
-      <span class="founder-blocks" aria-hidden="true"><i class="sw-red"></i><i class="sw-yellow"></i><i class="sw-blue"></i></span>
-    </figure>
-    <div class="founder-text">
-      <p class="founder-role">Fondateur et artisan</p>
-      <h2 id="founder-title">Gaspar Pastor Calderon</h2>
-      <p class="lead">Il a fondé DirectRenova à Cesson et suit lui-même chaque chantier.</p>
-      <ul class="founder-list">
-        <li>{{ icon("check") }}Visite sur place et devis détaillé</li>
-        <li>{{ icon("check") }}Coordination des corps de métier</li>
-        <li>{{ icon("check") }}Présence sur le chantier jusqu'à la réception</li>
-      </ul>
-      <a class="btn btn-ink" href="tel:+33760179824">{{ icon("phone") }} Appeler Gaspar, 07 60 17 98 24</a>
-    </div>
-  </div>
-</section>
-
-<section class="section band-white" aria-labelledby="method-title">
-  <div class="wrap method">
-    <div>
-      <h2 id="method-title">Notre façon de travailler.</h2>
-      <p class="lead">Quatre règles appliquées sur chaque chantier, quelle que soit sa taille.</p>
-    </div>
-    <ol class="values">
-      {% for t, d in values %}<li><span class="v-mark sw-{{ ['red','yellow','blue','ink'][loop.index0] }}"></span><h3>{{ t }}</h3><p>{{ d }}</p></li>{% endfor %}
-    </ol>
-  </div>
-</section>
-
-<section class="section band-ink" aria-labelledby="metiers-title">
-  <div class="wrap">
-    <div class="section-head"><h2 id="metiers-title">Nos métiers.</h2><p>Les corps de métier d'une rénovation intérieure, réunis sous un même devis.</p></div>
-    <ul class="metiers">
-      {% for s in services %}<li><a href="/{{ s.slug }}/"><span class="swatch sw-{{ s.color }}"></span><span><strong>{{ s.name }}</strong><span>{{ s.summary }}</span></span>{{ icon("arrow") }}</a></li>{% endfor %}
-    </ul>
-  </div>
-</section>
+{% include "_pro.html" %}
 
 {% include "_zones.html" %}
 
-<section class="section band-white" aria-labelledby="id-title">
+<section class="section soft" aria-labelledby="id-title">
   <div class="wrap idcard">
-    <h2 id="id-title" class="h-md">Fiche d'identité.</h2>
+    <h2 id="id-title">Fiche d'identité</h2>
     <dl>
       <div><dt>Raison sociale</dt><dd>Gaspar Pastor Calderon, entrepreneur individuel (EI)</dd></div>
       <div><dt>Nom commercial</dt><dd>DirectRenova</dd></div>
@@ -89,4 +54,3 @@
 </section>
 {% include "_cta.html" %}
 {% endblock %}
-{% block scripts %}<script>window.DR_COMMUNES={{ communes_json }};</script>{% endblock %}

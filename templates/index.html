@@ -4,16 +4,17 @@
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-text">
-      <h1 class="split"><span class="ln"><span>Votre intérieur</span></span> <span class="ln"><span>rénové de A à Z.</span></span></h1>
-      <p class="lead">Salle de bains, peinture, cloisons, sols : DirectRenova prend en charge votre rénovation intérieure du début à la fin, avec un seul interlocuteur. En Seine-et-Marne, Essonne et Val-de-Marne.</p>
+      <p class="kicker">Rénovation d'intérieur en Seine-et-Marne, Essonne et Val-de-Marne</p>
+      <h1>Votre intérieur rénové de A à Z.</h1>
+      <p class="lead">Salle de bains à refaire, murs à repeindre, sol à changer ? DirectRenova prend en charge votre rénovation intérieure du début à la fin, avec un seul interlocuteur.</p>
       <div class="hero-actions">
-        <a class="btn btn-red" href="#devis">Demander un devis gratuit</a>
-        <a class="btn btn-line" href="tel:+33760179824">{{ icon("phone") }} 07 60 17 98 24</a>
+        <a class="btn btn-accent" href="#devis">Demander un devis gratuit</a>
+        <a class="btn btn-ghost" href="tel:+33760179824">{{ icon("phone") }} 07 60 17 98 24</a>
       </div>
-      <ul class="facts">
-        <li><strong><span data-count="4.9" data-decimals="1">4,9</span>/5</strong><a class="g-link" href="{{ site.google }}" target="_blank" rel="noopener">18 avis Google</a></li>
-        <li><strong data-count="6">6</strong><span>métiers coordonnés</span></li>
-        <li><strong data-count="{{ communes|length }}">{{ communes|length }}</strong><span>communes desservies</span></li>
+      <ul class="trust">
+        <li>{{ icon("doc") }}Devis gratuit</li>
+        <li>{{ icon("clock") }}Disponible 24h/24, 7j/7</li>
+        <li>{{ icon("spark") }}Chantier propre</li>
       </ul>
     </div>
 
@@ -21,10 +22,13 @@
       <div class="show-frame">
         {% for s in slides %}
         <div class="show-slide{% if loop.first %} is-active{% endif %}" data-svc="{{ s.svc }}" aria-hidden="{{ 'false' if loop.first else 'true' }}">
-          {{ picture(s.img, s.alt, sizes="(max-width: 920px) 100vw, 46vw", loading="eager" if loop.first else "lazy", extra='fetchpriority="high"' if loop.first else '') }}
+          {{ picture(s.img, s.alt, sizes="(max-width: 920px) 100vw, 50vw", loading="eager" if loop.first else "lazy", extra='fetchpriority="high"' if loop.first else '') }}
         </div>
         {% endfor %}
-        <span class="show-wipe" aria-hidden="true"></span>
+        <a class="rating-card" href="{{ site.google }}" target="_blank" rel="noopener">
+          <span class="rc-score">4,9</span>
+          <span><span class="stars" aria-hidden="true">{% for _ in range(5) %}{{ icon("star") }}{% endfor %}</span><span class="rc-text">18 avis Google</span></span>
+        </a>
       </div>
       <figcaption class="show-bar">
         <div class="show-caption" aria-live="polite"><span class="show-svc">{{ slides[0].svc }}</span><span class="show-label">{{ slides[0].label }}</span></div>
@@ -37,46 +41,50 @@
   </div>
 </section>
 
-<div class="ticker" aria-hidden="true">
-  <div class="ticker-track">
-    {% for _ in range(2) %}<div class="ticker-group">{% for t in ["Peinture", "Enduits et lissage", "Plaques de plâtre", "Isolation intérieure", "Salles de bains", "Carrelage", "Parquet", "Cuisines", "Combles", "Cloisons et verrières"] %}<span>{{ t }}</span><i></i>{% endfor %}</div>{% endfor %}
-  </div>
-</div>
-
-<section class="section" id="services" aria-labelledby="services-title">
-  <div class="wrap">
-    <div class="section-head">
-      <h2 id="services-title">Six métiers, un seul interlocuteur.</h2>
-      <p>Chaque prestation peut être réalisée seule ou dans le cadre d'une rénovation complète, de la préparation aux finitions.</p>
+<section class="section" aria-labelledby="intro-title">
+  <div class="wrap intro">
+    <figure class="intro-photo reveal">
+      <img src="/assets/img/equipe/gaspar-pastor.webp" width="493" height="740" alt="Gaspar Pastor Calderon, fondateur de DirectRenova" loading="lazy" decoding="async">
+      <figcaption><strong>Gaspar Pastor Calderon</strong>Fondateur de DirectRenova</figcaption>
+    </figure>
+    <div class="intro-text">
+      <h2 id="intro-title">On s'occupe de tout ce qui touche à la rénovation d'intérieur.</h2>
+      <p>DirectRenova accompagne particuliers et professionnels sur tous leurs projets de rénovation intérieure. Peinture et enduit, plâtrerie et isolation, pose de parquet et de carrelage, rénovation de salles de bains et de cuisines, création de chambres ou de bureaux : nos artisans expérimentés prennent en charge l'ensemble de votre chantier, de la préparation aux finitions.</p>
+      <div class="hero-actions">
+        <a class="btn btn-dark" href="/a-propos/">Qui sommes-nous</a>
+        <a class="btn btn-ghost" href="#zones">Nos zones d'intervention</a>
+      </div>
     </div>
-    {% include "_panels.html" %}
   </div>
 </section>
 
-<section class="section band-ink process" aria-labelledby="process-title">
-  <div class="wrap process-grid">
-    <div class="process-aside">
-      <h2 id="process-title">Comment se déroule un chantier.</h2>
-      <p class="muted">Quatre étapes, un contact unique du premier appel à la remise des clés.</p>
-      <div class="process-counter" aria-hidden="true"><span class="pc-now">1</span><span class="pc-sep">/</span><span>4</span></div>
+<section class="section soft" id="services" aria-labelledby="services-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="services-title">Nos services</h2>
+      <p>Chaque prestation peut être réalisée seule ou dans le cadre d'une rénovation complète.</p>
     </div>
-    <ol class="steps">
-      {% for st in steps %}
-      <li class="step{% if loop.first %} is-active{% endif %}"><span class="step-num">{{ loop.index }}</span><div><h3>{{ st.t }}</h3><p>{{ st.d }}</p></div></li>
-      {% endfor %}
-    </ol>
-  </div>
-  <div class="wrap promise">
-    {% for p in promises %}<div><span class="promise-mark sw-{{ ['red','yellow','blue','white'][loop.index0] }}"></span><h3>{{ p.t }}</h3><p>{{ p.d }}</p></div>{% endfor %}
+    {% include "_cards.html" %}
   </div>
 </section>
 
-<section class="section" aria-labelledby="real-title">
+<section class="section" aria-labelledby="why-title">
   <div class="wrap">
-    <div class="section-head section-head-row">
-      <h2 id="real-title">Chantiers récents.</h2>
+    <div class="head">
+      <h2 id="why-title">Pourquoi choisir DirectRenova ?</h2>
+    </div>
+    <ul class="why">
+      {% for p in promises %}<li><span class="why-ico">{{ icon(p.i) }}</span><h3>{{ p.t }}</h3><p>{{ p.d }}</p></li>{% endfor %}
+    </ul>
+    <p class="center"><a class="btn btn-accent" href="#devis">Demandez un devis gratuit</a></p>
+  </div>
+</section>
+
+<section class="section soft" aria-labelledby="real-title">
+  <div class="wrap">
+    <div class="head head-row">
+      <div><h2 id="real-title">Nos réalisations</h2><p>Photos prises sur nos chantiers.</p></div>
       <div class="rail-ctrl">
-        <a class="link" href="/realisations/">Toutes les réalisations</a>
         <button type="button" class="rail-btn" data-dir="-1" aria-label="Photos précédentes">{{ icon("left") }}</button>
         <button type="button" class="rail-btn" data-dir="1" aria-label="Photos suivantes">{{ icon("right") }}</button>
       </div>
@@ -90,41 +98,58 @@
     </a>
     {% endfor %}
   </div>
-  <div class="wrap"><div class="rail-progress" aria-hidden="true"><span></span></div></div>
+  <div class="wrap rail-foot"><div class="rail-progress" aria-hidden="true"><span></span></div><a class="link" href="/realisations/">Toutes les réalisations {{ icon("arrow") }}</a></div>
 </section>
 
-<section class="section band-white" aria-labelledby="avis-title">
+<section class="section" aria-labelledby="process-title">
   <div class="wrap">
-    <div class="reviews-head">
-      <h2 id="avis-title">Ce qu'en disent nos clients.</h2>
-      <div class="rating">
-        <span class="rating-score"><span data-count="4.9" data-decimals="1">4,9</span><small>/5</small></span>
-        <div><span class="stars" aria-hidden="true">★★★★★</span><p><a class="g-link" href="{{ site.google }}" target="_blank" rel="noopener">18 avis sur Google</a></p></div>
-      </div>
+    <div class="head">
+      <h2 id="process-title">Comment ça se passe</h2>
     </div>
-    <div class="reviews">
-      {% for r in reviews %}
-      <figure class="review"><blockquote>{{ r.text }}</blockquote><figcaption><span class="avatar" aria-hidden="true">{{ r.name[0] }}</span>{{ r.name }} <span class="stars" aria-label="5 étoiles sur 5">★★★★★</span></figcaption></figure>
-      {% endfor %}
-    </div>
-    <p class="reviews-more"><a class="btn btn-line" href="{{ site.google }}" target="_blank" rel="noopener">Lire tous les avis sur Google {{ icon("arrow") }}</a></p>
+    <ol class="steps">
+      {% for st in steps %}<li><span class="step-num">{{ loop.index }}</span><h3>{{ st.t }}</h3><p>{{ st.d }}</p></li>{% endfor %}
+    </ol>
   </div>
 </section>
 
+<section class="section soft" aria-labelledby="avis-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="avis-title">Avis clients</h2>
+      <p><a class="g-rating" href="{{ site.google }}" target="_blank" rel="noopener"><span class="stars" aria-hidden="true">{% for _ in range(5) %}{{ icon("star") }}{% endfor %}</span> 4,9/5 sur 18 avis Google</a></p>
+    </div>
+    <div class="reviews">
+      {% for r in reviews %}
+      <figure class="review">
+        <span class="stars" aria-label="5 étoiles sur 5">{% for _ in range(5) %}{{ icon("star") }}{% endfor %}</span>
+        <blockquote>{{ r.text }}</blockquote>
+        <figcaption><span class="avatar" aria-hidden="true">{{ r.name[0] }}</span>{{ r.name }}<small>Avis Google</small></figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+    <p class="center"><a class="btn btn-ghost" href="{{ site.google }}" target="_blank" rel="noopener">Lire tous les avis sur Google</a></p>
+  </div>
+</section>
+
+{% include "_pro.html" %}
+
 {% include "_zones.html" %}
 
-<section class="section band-white" aria-labelledby="faq-title">
+<section class="section soft" aria-labelledby="faq-title">
   <div class="wrap faq-grid">
-    <h2 id="faq-title">Questions fréquentes.</h2>
+    <div>
+      <h2 id="faq-title">Questions fréquentes</h2>
+      <p class="muted">Une autre question ? Appelez-nous au <a class="link" href="tel:+33760179824">07 60 17 98 24</a>.</p>
+    </div>
     {% include "_faq.html" %}
   </div>
 </section>
 
-<section class="section quote-section" id="devis" aria-labelledby="devis-title">
+<section class="section" id="devis" aria-labelledby="devis-title">
   <div class="wrap">
-    <div class="section-head">
-      <h2 id="devis-title">Décrivez votre projet.</h2>
-      <p>Quatre étapes, une minute. Nous vous rappelons pour fixer une visite et établir un devis détaillé, gratuit et sans engagement. Vous préférez parler ? <a class="link" href="tel:+33760179824">07 60 17 98 24</a></p>
+    <div class="head">
+      <h2 id="devis-title">Demandez votre devis gratuit</h2>
+      <p>Décrivez votre projet en quatre étapes. Nous vous rappelons pour fixer une visite et établir un devis détaillé, gratuit et sans engagement.</p>
     </div>
     {% include "_quote_form.html" %}
   </div>

@@ -1,33 +1,32 @@
 {% extends "base.html" %}
 {% from "_macros.html" import icon, picture, svc_icon %}
 {% block main %}
-<section class="page-hero svc-top">
+<section class="page-hero">
   <div class="wrap">
     {% include "_crumbs.html" %}
     <div class="svc-hero">
       <div>
-        <p class="svc-tag"><span class="tile-ico c-{{ svc.color }}">{{ svc_icon(svc.icon) }}</span>{{ svc.name }}</p>
-        <h1 class="split"><span class="ln"><span>{{ svc.h1 }}</span></span></h1>
-        <p class="lead">{{ svc.intro }}</p>
+        <span class="svc-ico">{{ svc_icon(svc.icon) }}</span>
+        <h1>{{ svc.name }}</h1>
+        <p class="lead">{{ svc.summary }}</p>
         <div class="hero-actions">
-          <a class="btn btn-red" href="/contact/?travaux={{ svc.short|urlencode }}#devis">Demander un devis</a>
-          <a class="btn btn-line" href="tel:+33760179824">{{ icon("phone") }} 07 60 17 98 24</a>
+          <a class="btn btn-accent" href="/contact/?travaux={{ svc.short|urlencode }}#devis">Demander un devis gratuit</a>
+          <a class="btn btn-ghost" href="tel:+33760179824">{{ icon("phone") }} 07 60 17 98 24</a>
         </div>
       </div>
-      <div class="cover reveal">{{ picture(svc.cover, svc.cover_alt, loading="eager", sizes="(max-width: 860px) 100vw, 45vw") }}</div>
+      <div class="cover">{{ picture(svc.cover, svc.cover_alt, loading="eager", sizes="(max-width: 860px) 100vw, 45vw", extra='fetchpriority="high"') }}</div>
     </div>
   </div>
 </section>
 
-<section class="section band-white" aria-labelledby="scope-title">
-  <div class="wrap scope">
-    <div class="scope-aside">
-      <h2 id="scope-title">Ce que comprend la prestation.</h2>
-      <p class="muted">{{ svc.scope_note }}</p>
-      <a class="btn btn-ink" href="/contact/?travaux={{ svc.short|urlencode }}#devis">Demander un devis</a>
+<section class="section soft" aria-labelledby="scope-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="scope-title">Ce que comprend la prestation</h2>
+      <p>{{ svc.scope_note }}</p>
     </div>
-    <ul class="scope-list">
-      {% for it in svc.includes %}<li><span class="scope-n">{{ icon("check") }}</span><div><strong>{{ it[0] }}</strong><span>{{ it[1] }}</span></div></li>
+    <ul class="scope">
+      {% for it in svc.includes %}<li><span class="scope-ico">{{ icon("check") }}</span><div><h3>{{ it[0] }}</h3><p>{{ it[1] }}</p></div></li>
       {% endfor %}
     </ul>
   </div>
@@ -35,11 +34,11 @@
 
 <section class="section" aria-labelledby="photos-title">
   <div class="wrap">
-    <div class="section-head section-head-row"><h2 id="photos-title">Sur nos chantiers.</h2><a class="link" href="/realisations/">Toutes les réalisations</a></div>
+    <div class="head head-row"><h2 id="photos-title">Sur nos chantiers</h2><a class="link" href="/realisations/">Toutes les réalisations {{ icon("arrow") }}</a></div>
     <div class="gallery">
       {% for g in svc.gallery %}
       <figure class="gallery-item" data-cat="{{ svc.slug }}" data-full="/assets/img/chantiers/{{ g.img }}-1600.webp">
-        <button type="button" aria-label="Agrandir : {{ g.alt }}">{{ picture(g.img, g.alt, sizes="(max-width: 700px) 100vw, 33vw") }}</button>
+        <button type="button" aria-label="Agrandir : {{ g.alt }}">{{ picture(g.img, g.alt, sizes="(max-width: 700px) 50vw, 33vw") }}</button>
         <figcaption>{{ g.alt }}</figcaption>
       </figure>
       {% endfor %}
@@ -48,11 +47,11 @@
 </section>
 {% include "_lightbox.html" %}
 
-<section class="section band-white" aria-labelledby="other-title">
+<section class="section soft" aria-labelledby="other-title">
   <div class="wrap">
-    <h2 id="other-title" class="h-sm">Nos autres services</h2>
+    <div class="head"><h2 id="other-title">Nos autres services</h2></div>
     <div class="other-services">
-      {% for s in services if s.slug != svc.slug %}<a href="/{{ s.slug }}/"><span class="os-img">{{ picture(s.cover, "", sizes="20vw") }}</span><span class="os-name"><span class="swatch sw-{{ s.color }}"></span>{{ s.name }}</span></a>{% endfor %}
+      {% for s in services if s.slug != svc.slug %}<a href="/{{ s.slug }}/"><span class="os-img">{{ picture(s.cover, "", sizes="(max-width: 860px) 50vw, 20vw") }}</span><span class="os-name">{{ s.name }}</span></a>{% endfor %}
     </div>
   </div>
 </section>

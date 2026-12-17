@@ -7,7 +7,7 @@
 - `templates/` — шаблоны Jinja2 (общий каркас `base.html`, страницы, блоки `_*.html`)
 - `content.py` — все тексты и данные (услуги, коммуны с индексами и координатами, отзывы, FAQ)
 - `build.py` — сборка в `public/` (в т.ч. SVG-карта зон, schema.org)
-- `assets/` — CSS, JS, шрифт Bricolage Grotesque (self-hosted), логотип SVG, фото объектов (WebP 800/1600)
+- `assets/` — CSS, JS, шрифт Poppins 300–600 (self-hosted), логотип SVG, фото объектов (WebP 800/1600)
 - `static/` — `.htaccess` (HTTPS/www, 301 со старых адресов Wix), `.ovhconfig` (PHP 8.3), `contact.php`, robots, favicons
 - `public/` — **готовый сайт**, его содержимое загружается в папку `www/` на OVH
 
@@ -32,3 +32,11 @@ cd public && python3 -m http.server 8765   # http://localhost:8765
 ## Фото
 
 Исходники с Wix конвертируются скриптом `tools/tools_images.py`. ИИ-картинки и стоковые изображения со старого сайта не используются.
+
+## Карта зон
+
+`data/idf.json` — контуры департаментов Иль-де-Франс (france-geojson, упрощённая версия), сгенерированы `tools/tools_map.py`. Подсвечены 77, 91 и 94; Cesson и Paris отмечены.
+
+## Фото
+
+`tools/tools_images.py` слегка высветляет тёмные снимки (гамма по средним тонам, света не трогает) при конвертации в WebP.

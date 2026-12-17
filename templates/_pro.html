@@ -1,0 +1,17 @@
+{% from "_macros.html" import icon %}
+<section class="section pro" id="entreprises" aria-labelledby="pro-title">
+  <div class="wrap pro-grid">
+    <div>
+      <span class="pro-ico">{{ icon("building") }}</span>
+      <h2 id="pro-title">{{ pro.title }}</h2>
+      <p>{{ pro.text }}</p>
+      <div class="hero-actions">
+        <a class="btn btn-accent" href="/contact/?profil=entreprise#devis">Proposer un chantier</a>
+        <a class="btn btn-light" href="tel:+33760179824">{{ icon("phone") }} 07 60 17 98 24</a>
+      </div>
+    </div>
+    <ul class="pro-list">
+      {% for p in pro.points %}<li>{{ icon("check") }}{{ p }}</li>{% endfor %}
+    </ul>
+  </div>
+</section>

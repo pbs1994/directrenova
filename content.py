@@ -10,7 +10,7 @@ SERVICES = [
         "name": "Peinture & enduit",
         "short": "Peinture",
         "color": "red",
-        "summary": "Préparation des murs, enduits et peinture intérieure : murs, plafonds, boiseries.",
+        "summary": "Préparation des murs, enduits, application de peinture intérieure pour des finitions nettes et durables.",
         "h1": "Peinture et enduit intérieurs.",
         "title": "Peinture et enduit intérieurs en Seine-et-Marne | DirectRenova",
         "description": "Peinture intérieure, enduits et lissage des murs et plafonds en Seine-et-Marne (77), Essonne et Val-de-Marne. Préparation soignée, devis gratuit.",
@@ -41,7 +41,7 @@ SERVICES = [
         "name": "Rénovation de salles de bains",
         "short": "Salle de bains",
         "color": "blue",
-        "summary": "Rénovation complète, de la plomberie aux finitions.",
+        "summary": "Rénovation complète de votre salle de bains, de la plomberie aux finitions, pour un espace fonctionnel et moderne.",
         "h1": "Rénovation de salles de bains.",
         "title": "Rénovation de salle de bains en Seine-et-Marne | DirectRenova",
         "description": "Rénovation complète de salle de bains en Seine-et-Marne (77), Essonne et Val-de-Marne : douche à l'italienne, faïence, plomberie, finitions. Devis gratuit.",
@@ -72,7 +72,7 @@ SERVICES = [
         "name": "Plâtrerie & isolation",
         "short": "Plâtrerie",
         "color": "yellow",
-        "summary": "Cloisons, doublages, faux plafonds et isolation intérieure.",
+        "summary": "Travaux de plâtrerie, pose de cloisons et isolation pour améliorer le confort et les performances de votre logement.",
         "h1": "Plâtrerie et isolation intérieure.",
         "title": "Plâtrerie, cloisons et isolation en Seine-et-Marne | DirectRenova",
         "description": "Cloisons en plaques de plâtre, doublage, faux plafonds et isolation intérieure en Seine-et-Marne (77), Essonne et Val-de-Marne. Devis gratuit.",
@@ -102,7 +102,7 @@ SERVICES = [
         "name": "Sols : parquet & carrelage",
         "short": "Sols",
         "color": "ink",
-        "summary": "Pose de parquet et de carrelage, préparation du support comprise.",
+        "summary": "Pose de parquet et de carrelage, avec préparation et réparation des supports avant la pose pour un résultat impeccable.",
         "h1": "Pose de parquet et de carrelage.",
         "title": "Pose de parquet et carrelage en Seine-et-Marne | DirectRenova",
         "description": "Pose de parquet, stratifié et carrelage en Seine-et-Marne (77), Essonne et Val-de-Marne, avec préparation et ragréage du support. Devis gratuit.",
@@ -132,7 +132,7 @@ SERVICES = [
         "name": "Cuisines",
         "short": "Cuisine",
         "color": "red",
-        "summary": "Préparation et rénovation de la pièce avant la pose de votre cuisine.",
+        "summary": "Préparation et rénovation de l'espace avant la pose de votre cuisine, pour un agencement soigné et prêt à vivre.",
         "h1": "Rénovation de cuisine.",
         "title": "Rénovation de cuisine en Seine-et-Marne | DirectRenova",
         "description": "Préparation et rénovation de la cuisine en Seine-et-Marne (77), Essonne et Val-de-Marne : dépose, murs, sols, arrivées d'eau. Devis gratuit.",
@@ -159,7 +159,7 @@ SERVICES = [
         "name": "Aménagement : chambres & bureaux",
         "short": "Aménagement",
         "color": "blue",
-        "summary": "Création de chambres, de bureaux et de nouveaux espaces.",
+        "summary": "Création et aménagement de chambres, de bureaux et de nouveaux espaces, pensés selon vos besoins.",
         "h1": "Création de chambres et de bureaux.",
         "title": "Aménagement de chambres et bureaux en Seine-et-Marne | DirectRenova",
         "description": "Création de chambres, bureaux et aménagement de combles en Seine-et-Marne (77), Essonne et Val-de-Marne. Cloisons, sols, finitions. Devis gratuit.",
@@ -203,18 +203,26 @@ for s in SERVICES:
     s["icon"] = ICONS[s["slug"]]
 
 STEPS = [
-    {"t": "Premier contact", "d": "Vous nous expliquez votre projet par téléphone ou via le formulaire : besoins, envies, budget. Des photos peuvent être jointes."},
-    {"t": "Visite et devis gratuit", "d": "Nous nous déplaçons pour évaluer le chantier, puis remettons un devis détaillé, poste par poste, gratuit et sans engagement."},
-    {"t": "Réalisation des travaux", "d": "Une fois le devis validé, nous prenons en charge l'ensemble du chantier, dans les délais convenus, avec un suivi régulier."},
-    {"t": "Livraison", "d": "Nous vous remettons un chantier propre et terminé, et vérifions ensemble que tout est conforme à vos attentes."},
+    {"t": "Premier contact", "d": "Vous nous expliquez votre projet par téléphone ou via le formulaire. On échange sur vos besoins, vos envies et votre budget."},
+    {"t": "Visite et devis gratuit", "d": "Nous nous déplaçons pour évaluer le chantier, puis nous vous remettons un devis détaillé et gratuit, sans engagement."},
+    {"t": "Réalisation des travaux", "d": "Une fois le devis validé, nos artisans prennent en charge l'ensemble du chantier, dans le respect des délais convenus et avec un suivi régulier."},
+    {"t": "Livraison", "d": "Nous vous remettons un chantier propre et terminé, et nous vérifions ensemble que tout est conforme à vos attentes."},
 ]
 
+# « Pourquoi choisir DirectRenova ? » (icône, titre, texte)
 PROMISES = [
-    {"t": "Un seul interlocuteur", "d": "Un contact unique coordonne tout le chantier. Plus besoin de gérer plusieurs entreprises."},
-    {"t": "Des artisans expérimentés", "d": "Tous les métiers de la rénovation intérieure, le même soin du gros œuvre aux finitions."},
-    {"t": "Délais tenus, chantier propre", "d": "Des délais clairs, annoncés au devis. Un chantier protégé pendant les travaux et rendu propre."},
-    {"t": "Devis détaillé et gratuit", "d": "Chaque poste chiffré, sans engagement. Vous savez à quoi vous attendre."},
+    {"i": "user", "t": "Un seul interlocuteur", "d": "Du devis aux finitions, vous avez un seul contact qui coordonne l'ensemble de votre chantier. Plus besoin de jongler avec plusieurs entreprises."},
+    {"i": "tools", "t": "Des artisans expérimentés", "d": "Nos équipes maîtrisent tous les métiers de la rénovation intérieure et apportent le même soin à chaque détail, du gros œuvre aux finitions."},
+    {"i": "clock", "t": "Délais respectés, chantier propre", "d": "Nous nous engageons sur des délais clairs et vous rendons un chantier propre et net. Votre projet avance sereinement, sans mauvaise surprise."},
+    {"i": "doc", "t": "Devis gratuit et transparent", "d": "Nous étudions votre projet et vous remettons un devis détaillé et gratuit, sans engagement. Vous savez exactement à quoi vous attendre."},
 ]
+
+# Entreprises du bâtiment : sous-traitance
+PRO = {
+    "title": "Entreprises du bâtiment : nous intervenons aussi en sous-traitance.",
+    "text": "Entreprises générales, maîtres d'œuvre, agences : DirectRenova renforce vos équipes sur vos chantiers en Seine-et-Marne, Essonne et Val-de-Marne.",
+    "points": ["Peinture, enduits et plâtrerie", "Isolation, cloisons et faux plafonds", "Carrelage, parquet et salles de bains", "Travail soigné, délais tenus, chantier propre"],
+}
 
 REVIEWS = [
     {"name": "Mickael", "text": "Transformation de deux pièces en un seul espace de 13 m² : démolition, enduit, peinture, électricité et pose de parquet. Impeccable et les délais parfaitement respectés. Un artisan que je recommande les yeux fermés !"},
@@ -252,14 +260,16 @@ FAQ = [
     ("Comment se déroule la visite ?",
      "Nous nous déplaçons chez vous pour évaluer l'état des supports, prendre les mesures et comprendre vos attentes. Le devis détaillé suit la visite."),
     ("Dans quels secteurs intervenez-vous ?",
-     "En Seine-et-Marne autour de Cesson, Melun, Sénart et Fontainebleau, ainsi que dans les secteurs voisins de l'Essonne et du Val-de-Marne. La carte ci-dessus liste les communes desservies."),
+     "Dans toute la Seine-et-Marne (77), l'Essonne (91) et le Val-de-Marne (94). Nous sommes basés à Cesson."),
+    ("Travaillez-vous pour les entreprises ?",
+     "Oui. Nous intervenons pour les particuliers, les professionnels et en sous-traitance pour les entreprises du bâtiment de la région."),
     ("Comment le chantier est-il tenu ?",
      "Les sols et le mobilier sont protégés pendant les travaux. Le chantier est rendu propre à la livraison."),
     ("Puis-je envoyer des photos de mon projet ?",
      "Oui. Le formulaire de devis permet de joindre jusqu'à 6 photos. Elles nous aident à préparer la visite."),
 ]
 
-# Communes desservies : nom, code postal, latitude, longitude
+# Exemples de communes (autocomplétion du formulaire) : nom, code postal, latitude, longitude
 DEPTS = [
     {"code": "77", "name": "Seine-et-Marne", "communes": [
         ("Cesson", "77240", 48.563, 2.603), ("Vert-Saint-Denis", "77240", 48.566, 2.622),
@@ -286,10 +296,6 @@ DEPTS = [
         ("Marolles-en-Brie", "94440", 48.739, 2.549), ("La Queue-en-Brie", "94510", 48.789, 2.578),
         ("Ormesson-sur-Marne", "94490", 48.786, 2.540), ("Créteil", "94000", 48.790, 2.455)]},
 ]
-# Communes dont le nom reste affiché sur la carte
-MAP_LABELS = {"Cesson": "start", "Melun": "start", "Fontainebleau": "end", "Évry-Courcouronnes": "end",
-              "Créteil": "end", "Brie-Comte-Robert": "start", "Pontault-Combault": "start", "Moret-sur-Loing": "end"}
-
 ABOUT_VALUES = [
     ("Protéger", "Sols, mobilier et menuiseries sont protégés avant le premier coup de ponceuse."),
     ("Préparer", "Rebouchage, enduit, ragréage : la qualité d'une finition se joue sur la préparation."),

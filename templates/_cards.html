@@ -1,0 +1,15 @@
+{% from "_macros.html" import icon, picture %}
+<ul class="cards">
+  {% for s in services %}
+  <li class="card">
+    <a href="/{{ s.slug }}/">
+      <span class="card-img">{{ picture(s.cover, s.cover_alt, sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw") }}</span>
+      <span class="card-body">
+        <span class="card-title">{{ s.name }}</span>
+        <span class="card-text">{{ s.summary }}</span>
+        <span class="card-go">Découvrir {{ icon("arrow") }}</span>
+      </span>
+    </a>
+  </li>
+  {% endfor %}
+</ul>

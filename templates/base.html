@@ -8,7 +8,7 @@
 <meta name="description" content="{{ page.description }}">
 <link rel="canonical" href="{{ site.url }}{{ page.path }}">
 {% if page.noindex %}<meta name="robots" content="noindex, follow">{% endif %}
-<meta name="theme-color" content="#f1f2ef">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="DirectRenova">
@@ -19,7 +19,8 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/poppins-300.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/poppins-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css?v={{ site.version }}">
 {% block head %}{% endblock %}
 <script type="application/ld+json">{{ site.schema|safe }}</script>
@@ -29,7 +30,6 @@
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
 <header class="site-header">
-  <div class="tri" aria-hidden="true"><span></span><span></span><span></span></div>
   <div class="wrap header-row">
     <a class="brand" href="/" aria-label="DirectRenova, accueil">
       <img src="/assets/img/logo-mark.svg" alt="" width="38" height="47">

@@ -107,7 +107,7 @@
       if (!reduce) {
         void next.offsetWidth;
         next.classList.add("is-entering");
-        wipe.classList.remove("run"); void wipe.offsetWidth; wipe.classList.add("run");
+        if (wipe) { wipe.classList.remove("run"); void wipe.offsetWidth; wipe.classList.add("run"); }
       }
       dots.forEach(function (d, i) {
         d.classList.toggle("is-active", i === n);
@@ -513,7 +513,7 @@
           });
         });
       } else if (/^(77|91|94)/.test(cp)) {
-        cpRes.innerHTML = "<div class=\"maybe\"><p><strong>Commune proche de notre secteur.</strong> Envoyez votre demande, nous vous confirmons rapidement si nous pouvons intervenir.</p></div>";
+        cpRes.innerHTML = "<div class=\"ok\"><p><strong>Secteur desservi.</strong> Visite et devis gratuits.</p></div>";
       } else {
         cpRes.innerHTML = "<div class=\"maybe\"><p><strong>En dehors de nos départements habituels (77, 91, 94).</strong> Vous pouvez tout de même envoyer votre demande : nous vous répondrons.</p></div>";
       }
@@ -578,6 +578,8 @@
     var qs = new URLSearchParams(location.search);
     if (qs.get("travaux")) $$("input[name='travaux[]']", form).forEach(function (el) { if (el.value === qs.get("travaux")) el.checked = true; });
     if (qs.get("cp")) { cpIn.value = qs.get("cp"); cpCheck(); }
+    var pr = qs.get("profil") && $("input[name='profil'][value='" + qs.get("profil").replace(/[^a-z]/g, "") + "']", form);
+    if (pr) pr.checked = true;
 
     /* Envoi */
     form.addEventListener("submit", function (e) {

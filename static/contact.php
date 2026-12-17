@@ -77,6 +77,10 @@ $pieces  = listField('pieces');
 $hp      = field('site_web', 200);
 $bien    = field('bien', 40);
 $rappel  = listField('rappel');
+$profil  = field('profil', 20);
+$societe = field('societe', 120);
+$profils = ['particulier' => 'Particulier', 'professionnel' => 'Professionnel', 'entreprise' => 'Entreprise du bâtiment (sous-traitance)'];
+$profilTxt = $profils[$profil] ?? '-';
 
 if ($prenom === '' && $nom === '' && $tel === '') {
     reply(false, 'Indiquez au moins votre nom et votre téléphone pour être rappelé.');
@@ -95,6 +99,8 @@ $surfaceTxt = $surface === '' ? '-' : ((int) $surface >= 150 ? '150 m² et plus'
 $lines = [
     'Nouvelle demande de devis depuis directrenova.com',
     '',
+    'Profil    : ' . $profilTxt,
+    'Société   : ' . ($societe ?: '-'),
     'Nom       : ' . trim("$prenom $nom"),
     'Téléphone : ' . $tel,
     'E-mail    : ' . ($email ?: '-'),
@@ -138,7 +144,7 @@ if (!empty($_FILES['photos']['name']) && is_array($_FILES['photos']['name'])) {
 }
 $lines[] = 'Photos jointes : ' . count($photos);
 
-$subject = ($flags ? '[Spam probable] ' : '') . 'Demande de devis : ' . trim("$prenom $nom") . ($cp ? " ($cp)" : '');
+$subject = ($flags ? '[Spam probable] ' : '') . ($profil === 'entreprise' ? 'Sous-traitance : ' : 'Demande de devis : ') . trim(($societe ? "$societe, " : '') . "$prenom $nom") . ($cp ? " ($cp)" : '');
 $headers = [
     'From: DirectRenova <' . $cfg['from'] . '>',
     'MIME-Version: 1.0',

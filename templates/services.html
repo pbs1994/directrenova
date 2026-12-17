@@ -3,20 +3,21 @@
 <section class="page-hero">
   <div class="wrap">
     {% include "_crumbs.html" %}
-    <h1 class="split"><span class="ln"><span>Nos services de rénovation intérieure.</span></span></h1>
-    <p class="lead">Six métiers coordonnés par un seul interlocuteur. Chaque prestation peut être réalisée seule ou dans le cadre d'une rénovation complète.</p>
+    <h1>Nos services</h1>
+    <p class="lead">Nous pouvons transformer vos projets en réalité. Chaque prestation peut être réalisée seule ou dans le cadre d'une rénovation complète, avec un seul interlocuteur.</p>
   </div>
 </section>
-<section class="section" style="padding-top:0">
-  <div class="wrap">{% include "_panels.html" %}</div>
+<section class="section soft">
+  <div class="wrap">{% include "_cards.html" %}</div>
 </section>
-<section class="section band-ink" aria-labelledby="process-title">
+<section class="section" aria-labelledby="process-title">
   <div class="wrap">
-    <h2 id="process-title" class="h-md">Comment se déroule un chantier.</h2>
-    <ol class="steps-row">
+    <div class="head"><h2 id="process-title">Comment ça se passe</h2></div>
+    <ol class="steps">
       {% for st in steps %}<li><span class="step-num">{{ loop.index }}</span><h3>{{ st.t }}</h3><p>{{ st.d }}</p></li>{% endfor %}
     </ol>
   </div>
 </section>
+{% include "_pro.html" %}
 {% include "_cta.html" %}
 {% endblock %}

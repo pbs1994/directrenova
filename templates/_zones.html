@@ -1,31 +1,17 @@
-<section class="section zones-section" id="zones" aria-labelledby="zones-title">
+{% from "_macros.html" import icon %}
+<section class="section" id="zones" aria-labelledby="zones-title">
   <div class="wrap zones">
     <div class="zones-text">
-      <h2 id="zones-title">Intervenons-nous chez vous ?</h2>
-      <p class="lead">Basés à Cesson, nous intervenons en Seine-et-Marne et dans les secteurs voisins de l'Essonne et du Val-de-Marne.</p>
-      <div class="checker">
-        <label for="commune-input">Votre commune ou code postal</label>
-        <div class="checker-field">
-          <input id="commune-input" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="commune-list" autocomplete="off" placeholder="Ex. Melun, 91800, Créteil">
-          <button type="button" class="btn btn-ink">Vérifier</button>
-        </div>
-        <ul class="checker-list" id="commune-list" role="listbox" hidden></ul>
-        <div class="checker-result" aria-live="polite"></div>
-      </div>
-      <ul class="legend">
-        {% for d in depts %}<li><span class="dot d{{ d.code }}"></span>{{ d.name }} ({{ d.code }}) <span class="muted">{{ d.communes|length }} communes</span></li>{% endfor %}
+      <h2 id="zones-title">Nos zones d'intervention : 77, 91 et 94</h2>
+      <p>Basés à Cesson, nous intervenons dans toute la Seine-et-Marne, l'Essonne et le Val-de-Marne.</p>
+      <ul class="deps">
+        {% for d in depts %}<li><span class="dep-code">{{ d.code }}</span><span><strong>{{ d.name }}</strong>Tout le département</span></li>{% endfor %}
       </ul>
+      <details class="towns">
+        <summary>{{ icon("plus") }} Quelques communes où nous intervenons</summary>
+        <p>{% for d in depts %}{% for c in d.communes %}{{ c[0] }}{% if not loop.last %}, {% endif %}{% endfor %}{% if not loop.last %}, {% endif %}{% endfor %}.</p>
+      </details>
     </div>
-    <div class="zmap-wrap">{{ zone_map }}</div>
-  </div>
-  <div class="wrap">
-    <details class="all-communes">
-      <summary>Voir la liste des {{ communes|length }} communes</summary>
-      <div class="depts">
-        {% for d in depts %}
-        <div><h3>{{ d.name }} ({{ d.code }})</h3><ul class="communes">{% for c in d.communes %}<li data-n="{{ c[0] }}">{{ c[0] }}</li>{% endfor %}</ul></div>
-        {% endfor %}
-      </div>
-    </details>
+    <figure class="zones-map">{{ zone_map }}</figure>
   </div>
 </section>

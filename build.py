@@ -34,41 +34,25 @@ COMMUNES = [
 
 
 def zone_map():
-    """Carte schématique : communes placées selon leurs coordonnées réelles autour de Cesson."""
-    lat0, lon0 = 48.563, 2.603
-    kx = 111.32 * math.cos(math.radians(lat0)) * 10  # 10 px par km
-    ky = 111.0 * 10
-    pts = []
-    for c in COMMUNES:
-        x = (c["lon"] - lon0) * kx
-        y = -(c["lat"] - lat0) * ky
-        pts.append((c, round(x, 1), round(y, 1)))
-    xs = [p[1] for p in pts]
-    ys = [p[2] for p in pts]
-    pad = 70
-    x0, x1 = min(xs) - pad - 110, max(xs) + pad + 40
-    y0, y1 = min(ys) - pad, max(ys) + pad
-    w, h = x1 - x0, y1 - y0
-    out = [f'<svg class="zmap" viewBox="{x0:.0f} {y0:.0f} {w:.0f} {h:.0f}" role="img" '
-           f'aria-label="Carte des {len(COMMUNES)} communes desservies autour de Cesson">']
-    out.append(f'<rect x="{x0}" y="{y0}" width="{w}" height="{h}" class="zmap-bg"/>')
-    for r, lab in ((100, "10 km"), (200, "20 km"), (300, "30 km")):
-        out.append(f'<circle r="{r}" class="ring"/>')
-        out.append(f'<text x="{r * 0.707 + 6:.0f}" y="{r * 0.707 + 4:.0f}" class="ring-label">{lab}</text>')
-    # Direction de Paris, indiquée dans l'angle haut gauche
-    px = (2.352 - lon0) * kx
-    py = -(48.857 - lat0) * ky
-    d = math.hypot(px, py)
-    ux, uy = px / d, py / d
-    ax, ay = x0 + 34, y0 + 40
-    out.append(f'<g class="paris"><path d="M{ax + 18 * -ux:.0f} {ay + 18 * -uy:.0f} L{ax:.0f} {ay:.0f} M{ax:.0f} {ay:.0f} l9 1 M{ax:.0f} {ay:.0f} l1 9"/>'
-               f'<text x="{ax + 22:.0f}" y="{ay + 8:.0f}">Paris, {d / 10:.0f} km</text></g>')
-    for c, x, y in sorted(pts, key=lambda p: p[0]["n"] == "Cesson"):
-        cls = "pt d" + c["d"] + (" lab" if c["n"] in C.MAP_LABELS else "") + (" home" if c["n"] == "Cesson" else "")
-        anchor = C.MAP_LABELS.get(c["n"]) or ("end" if x > 120 else "start")
-        tx = x - 10 if anchor == "end" else x + 10
-        out.append(f'<g class="{cls}" data-n="{escape(c["n"])}"><circle cx="{x}" cy="{y}" r="{9 if c["n"] == "Cesson" else 5.5}"/>'
-                   f'<text x="{tx}" y="{y + 4}" text-anchor="{anchor}">{escape(c["n"])}</text></g>')
+    """Carte de l'Île-de-France : 77, 91 et 94 mis en avant, Cesson et Paris repérés."""
+    d = json.loads((ROOT / "data" / "idf.json").read_text())
+    served = {"77": "Seine-et-Marne", "91": "Essonne", "94": "Val-de-Marne"}
+    # Cadrage sur la moitié sud-est de la région
+    x0, y0, w, h = 205, 66, 812, 748
+    out = [f'<svg class="idf" viewBox="{x0} {y0} {w} {h}" role="img" '
+           'aria-label="Carte : nous intervenons dans toute la Seine-et-Marne, l\'Essonne et le Val-de-Marne">']
+    for code, path in sorted(d["paths"].items(), key=lambda kv: kv[0] in served):
+        cls = f"dep d{code}" + (" on" if code in served else "")
+        out.append(f'<path class="{cls}" d="{path}"><title>{served.get(code, "")}</title></path>' if code in served
+                   else f'<path class="{cls}" d="{path}"/>')
+    labels = {"77": (760, 400), "91": (370, 520), "94": (488, 345)}
+    for code, (x, y) in labels.items():
+        out.append(f'<text class="dep-num" x="{x}" y="{y}">{code}</text>')
+    px, py = d["paris"]
+    out.append(f'<g class="city paris"><circle cx="{px}" cy="{py}" r="5"/><text x="{px - 12}" y="{py - 12}" text-anchor="end">Paris</text></g>')
+    cx, cy = d["cesson"]
+    out.append(f'<g class="city home"><circle class="halo" cx="{cx}" cy="{cy}" r="18"/><circle cx="{cx}" cy="{cy}" r="7"/>'
+               f'<text x="{cx + 16}" y="{cy + 6}">Cesson</text></g>')
     out.append("</svg>")
     return Markup("".join(out))
 
@@ -156,7 +140,7 @@ def main():
     common = {
         "site": SITE, "services": C.SERVICES, "communes": COMMUNES, "depts": C.DEPTS,
         "communes_json": Markup(json.dumps(communes_js, ensure_ascii=False)),
-        "zone_map": zone_map(), "faq": C.FAQ, "promises": C.PROMISES, "steps": C.STEPS,
+        "zone_map": zone_map(), "faq": C.FAQ, "promises": C.PROMISES, "steps": C.STEPS, "pro": C.PRO,
         "complete_icon": C.ICONS["complete"],
     }
     pages = []

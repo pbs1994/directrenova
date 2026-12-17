@@ -74,7 +74,12 @@
       <fieldset class="qf-panel" hidden>
         <legend>Comment vous joindre ?</legend>
         <p class="qf-hint">Nous vous rappelons pour fixer la visite. Rien n'est transmis à des tiers.</p>
+        <span class="qf-label" id="profil-label">Vous êtes</span>
+        <div class="seg" role="radiogroup" aria-labelledby="profil-label">
+          {% for v, l in [("particulier", "Particulier"), ("professionnel", "Professionnel"), ("entreprise", "Entreprise du bâtiment (sous-traitance)")] %}<label class="seg-opt"><input type="radio" name="profil" value="{{ v }}"{% if loop.first %} checked{% endif %}><span>{{ l }}</span></label>{% endfor %}
+        </div>
         <div class="fields">
+          <div class="field"><label for="q-societe">Société <span class="opt">(si professionnel)</span></label><input id="q-societe" name="societe" autocomplete="organization"></div>
           <div class="field"><label for="q-prenom">Prénom</label><input id="q-prenom" name="prenom" autocomplete="given-name" required></div>
           <div class="field"><label for="q-nom">Nom</label><input id="q-nom" name="nom" autocomplete="family-name" required></div>
           <div class="field"><label for="q-tel">Téléphone</label><input id="q-tel" name="telephone" type="tel" autocomplete="tel" placeholder="06 12 34 56 78" required></div>
