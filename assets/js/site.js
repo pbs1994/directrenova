@@ -62,6 +62,8 @@
   if (burger && nav) {
     var setNav = function (open) {
       burger.setAttribute("aria-expanded", String(open));
+      /* Le menu démarre sous l'en-tête, où qu'il soit (bandeau d'engagements visible ou non) */
+      if (open) nav.style.top = Math.max(0, Math.round(burger.closest(".site-header").getBoundingClientRect().bottom)) + "px";
       nav.classList.toggle("open", open);
       document.body.style.overflow = open ? "hidden" : "";
     };
@@ -178,11 +180,11 @@
     else { window.addEventListener("scroll", tick, { passive: true }); window.addEventListener("resize", tick); tick(); }
   }
 
-  /* Rail de photos : glisser, boutons, progression */
-  var rail = $(".rail");
-  if (rail) {
-    var bar = $(".rail-progress span");
-    var btns = $$(".rail-btn");
+  /* Rails (photos, vidéos) : glisser, boutons, progression */
+  $$(".rail").forEach(function (rail) {
+    var scope = rail.closest("section") || document;
+    var bar = $(".rail-progress span", scope);
+    var btns = $$(".rail-btn", scope);
     var upd = function () {
       var max = rail.scrollWidth - rail.clientWidth;
       var ratio = rail.clientWidth / rail.scrollWidth;
@@ -196,12 +198,13 @@
     upd();
     btns.forEach(function (b) {
       b.addEventListener("click", function () {
-        var item = $(".rail-item", rail);
-        var step = item ? item.getBoundingClientRect().width + 16 : 300;
+        var item = rail.firstElementChild;
+        var step = item ? (item.getBoundingClientRect().width + 20) * Math.max(1, Math.floor(rail.clientWidth / (item.getBoundingClientRect().width + 20)) - 1) : 300;
         rail.scrollBy({ left: step * parseInt(b.getAttribute("data-dir"), 10), behavior: reduce ? "auto" : "smooth" });
       });
     });
     rail.addEventListener("keydown", function (e) {
+      if (!btns.length) return;
       if (e.key === "ArrowRight") { e.preventDefault(); btns[1].click(); }
       if (e.key === "ArrowLeft") { e.preventDefault(); btns[0].click(); }
     });
@@ -222,8 +225,8 @@
       down = false;
       setTimeout(function () { rail.classList.remove("is-drag"); }, 0);
     });
-    rail.addEventListener("click", function (e) { if (moved > 5) e.preventDefault(); }, true);
-  }
+    rail.addEventListener("click", function (e) { if (moved > 5) { e.preventDefault(); e.stopPropagation(); } }, true);
+  });
 
   /* Galerie : filtres + visionneuse */
   var gallery = $(".gallery");
@@ -615,11 +618,18 @@
     recap();
   }
 
-  /* Vidéos TikTok : le lecteur n'est chargé qu'au clic (pas de cookies tiers avant) */
-  $$(".tt").forEach(function (box) {
+  /* Vidéos TikTok : le lecteur n'est chargé qu'au clic (rien de TikTok avant), une vidéo à la fois */
+  var ttBoxes = $$(".tt");
+  function ttStop(box) {
+    var f = $("iframe", box);
+    if (f && box._btn) { box.replaceChild(box._btn, f); box.classList.remove("is-playing"); }
+  }
+  ttBoxes.forEach(function (box) {
     var btn = $(".tt-play", box);
     if (!btn) return;
+    box._btn = btn;
     btn.addEventListener("click", function () {
+      ttBoxes.forEach(function (o) { if (o !== box) ttStop(o); });
       var f = document.createElement("iframe");
       f.src = "https://www.tiktok.com/player/v1/" + box.getAttribute("data-tt") + "?autoplay=1&music_info=0&description=0&rel=0";
       f.title = "Vidéo TikTok de DirectRenova";

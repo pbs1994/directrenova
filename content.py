@@ -209,7 +209,17 @@ for s in SERVICES:
     s["photo"], s["photo_alt"] = PHOTOS[s["slug"]]
 
 # Vidéos TikTok publiées par DirectRenova (@directrenova)
-TIKTOK = {"user": "directrenova", "videos": ["7539517578314616086", "7587008385174883606"]}
+TIKTOK = {"user": "directrenova", "videos": [
+    # (identifiant TikTok, photo de chantier utilisée comme couverture avant le clic)
+    ("7643751259853376800", "salon-moulures"),
+    ("7634966385025699094", "sdb-douche-italienne"),
+    ("7612026605472353558", "verriere"),
+    ("7605134399021141270", "parquet-chevron"),
+    ("7598689057845038358", "cuisine-ilot"),
+    ("7587008385174883606", "chambre"),
+    ("7586283075663957270", "escalier-peint"),
+    ("7539517578314616086", "sdb-double-vasque"),
+]}
 
 # Bandeau d'engagements (haut de page)
 ENGAGEMENTS = [("doc", "Devis gratuit"), ("clock", "Disponible 24h/24, 7j/7"), ("tools", "Artisans expérimentés"), ("spark", "Chantier propre"), ("pin", "Interventions dans le 77, le 91 et le 94")]

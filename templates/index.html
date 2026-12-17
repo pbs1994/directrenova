@@ -110,7 +110,7 @@
         {% for st in steps %}<li><span class="step-ico">{{ icon(step_icons[loop.index0]) }}<b>{{ loop.index }}</b></span><div><h3>{{ st.t }}</h3><p>{{ st.d }}</p></div></li>{% endfor %}
       </ol>
       <div class="process-video">
-        {% set vid = tiktok.videos[0] %}
+        {% set vid = tiktok.videos[7][0] %}
         <div class="tt" data-tt="{{ vid }}">
           <button type="button" class="tt-play" aria-label="Lire la vidéo TikTok de DirectRenova">
             {{ picture("sdb-douche-italienne", "", sizes="(max-width: 860px) 80vw, 340px") }}
@@ -149,6 +149,8 @@
     <a class="btn btn-red" href="/realisations/">Toutes nos réalisations</a>
   </div>
 </section>
+
+{% include "_videos.html" %}
 
 {% include "_pro.html" %}
 

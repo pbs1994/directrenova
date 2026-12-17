@@ -1,0 +1,27 @@
+{% from "_macros.html" import icon, picture %}
+<section class="videos" id="videos" aria-labelledby="videos-title">
+  <div class="wrap videos-head">
+    <div>
+      <h2 id="videos-title">Nos chantiers en vidéo</h2>
+      <p>Avant, pendant, après : nos rénovations filmées sur place.</p>
+    </div>
+    <div class="videos-actions">
+      <div class="rail-ctrl">
+        <button type="button" class="rail-btn" data-dir="-1" aria-label="Vidéos précédentes">{{ icon("left") }}</button>
+        <button type="button" class="rail-btn" data-dir="1" aria-label="Vidéos suivantes">{{ icon("right") }}</button>
+      </div>
+      <a class="btn btn-white" href="https://www.tiktok.com/@{{ tiktok.user }}" target="_blank" rel="noopener">{{ icon("video") }} @{{ tiktok.user }}</a>
+    </div>
+  </div>
+  <div class="rail vrail" tabindex="0" aria-label="Vidéos TikTok, faire défiler horizontalement">
+    {% for vid, poster in tiktok.videos[:7] %}
+    <div class="tt tt-card" data-tt="{{ vid }}">
+      <button type="button" class="tt-play" aria-label="Lire la vidéo {{ loop.index }} sur {{ tiktok.videos[:7]|length }}">
+        {{ picture(poster, "", sizes="240px") }}
+        <span class="tt-btn">{{ icon("play") }}</span>
+        <span class="tt-tag">{{ icon("video") }} TikTok</span>
+      </button>
+    </div>
+    {% endfor %}
+  </div>
+</section>
