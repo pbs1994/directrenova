@@ -2,26 +2,89 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "",
   "outputDirectory": "public",
-  "trailingSlash": true,
   "redirects": [
-    { "source": "/zones-d-intervention", "destination": "/#zones", "permanent": true },
-    { "source": "/projects-8", "destination": "/realisations/", "permanent": true },
-    { "source": "/service-page/:path*", "destination": "/services/", "permanent": true },
-    { "source": "/book-online", "destination": "/contact/", "permanent": true },
-    { "source": "/blog/:path*", "destination": "/", "permanent": true },
-    { "source": "/post/:path*", "destination": "/", "permanent": true },
-    { "source": "/r%C3%A9novation-de-salles-de-bains", "destination": "/renovation-salle-de-bains/", "permanent": true },
-    { "source": "/pl%C3%A2trerie-isolation", "destination": "/platrerie-isolation/", "permanent": true },
-    { "source": "/am%C3%A9nagement-chambres-bureaux", "destination": "/amenagement-chambres-bureaux/", "permanent": true },
-    { "source": "/mentions-l%C3%A9gales", "destination": "/mentions-legales/", "permanent": true },
-    { "source": "/politique-de-confidentialit%C3%A9", "destination": "/politique-de-confidentialite/", "permanent": true }
+    {
+      "source": "/zones-d-intervention{/}?",
+      "destination": "/#zones",
+      "permanent": true
+    },
+    {
+      "source": "/projects-8{/}?",
+      "destination": "/realisations/",
+      "permanent": true
+    },
+    {
+      "source": "/service-page/:path*",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/book-online{/}?",
+      "destination": "/contact/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/post/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/r%C3%A9novation-de-salles-de-bains{/}?",
+      "destination": "/renovation-salle-de-bains/",
+      "permanent": true
+    },
+    {
+      "source": "/pl%C3%A2trerie-isolation{/}?",
+      "destination": "/platrerie-isolation/",
+      "permanent": true
+    },
+    {
+      "source": "/am%C3%A9nagement-chambres-bureaux{/}?",
+      "destination": "/amenagement-chambres-bureaux/",
+      "permanent": true
+    },
+    {
+      "source": "/mentions-l%C3%A9gales{/}?",
+      "destination": "/mentions-legales/",
+      "permanent": true
+    },
+    {
+      "source": "/politique-de-confidentialit%C3%A9{/}?",
+      "destination": "/politique-de-confidentialite/",
+      "permanent": true
+    }
   ],
   "headers": [
-    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
-    { "source": "/(.*)", "headers": [
-      { "key": "X-Content-Type-Options", "value": "nosniff" },
-      { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-      { "key": "X-Frame-Options", "value": "SAMEORIGIN" }
-    ] }
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        }
+      ]
+    }
   ]
 }
