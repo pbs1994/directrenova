@@ -1,0 +1,115 @@
+{% from "_macros.html" import icon %}<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title }}</title>
+<meta name="description" content="{{ page.description }}">
+<link rel="canonical" href="{{ site.url }}{{ page.path }}">
+{% if page.noindex %}<meta name="robots" content="noindex, follow">{% endif %}
+<meta name="theme-color" content="#f1f2ef">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="DirectRenova">
+<meta property="og:title" content="{{ page.og_title or page.title }}">
+<meta property="og:description" content="{{ page.description }}">
+<meta property="og:url" content="{{ site.url }}{{ page.path }}">
+<meta property="og:image" content="{{ site.url }}/assets/img/og-image.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v={{ site.version }}">
+{% block head %}{% endblock %}
+<script type="application/ld+json">{{ site.schema|safe }}</script>
+{% if page.breadcrumbs %}<script type="application/ld+json">{{ page.breadcrumb_schema|safe }}</script>{% endif %}
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="site-header">
+  <div class="tri" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="wrap header-row">
+    <a class="brand" href="/" aria-label="DirectRenova, accueil">
+      <img src="/assets/img/logo-mark.svg" alt="" width="38" height="47">
+      <span><span class="wordmark"><span class="r">D</span>ir<span class="b">e</span>ct<span class="r">R</span>en<span class="b">o</span>va</span><small>Peinture, plâtrerie, carrelage</small></span>
+    </a>
+    <button class="burger" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <ul>
+        <li class="has-menu">
+          <button class="nav-btn" aria-expanded="false" aria-controls="submenu-services">Services {{ icon("down") }}</button>
+          <ul class="submenu" id="submenu-services">
+            {% for s in services %}<li><a href="/{{ s.slug }}/"{% if page.path == "/" ~ s.slug ~ "/" %} aria-current="page"{% endif %}><span class="swatch sw-{{ s.color }}"></span>{{ s.name }}</a></li>
+            {% endfor %}<li><a href="/services/"{% if page.path == "/services/" %} aria-current="page"{% endif %}><span class="swatch sw-ink"></span>Tous les services</a></li>
+          </ul>
+        </li>
+        <li><a href="/realisations/"{% if page.path == "/realisations/" %} aria-current="page"{% endif %}>Réalisations</a></li>
+        <li><a href="/zones-d-intervention/"{% if page.path == "/zones-d-intervention/" %} aria-current="page"{% endif %}>Zones d'intervention</a></li>
+        <li><a href="/contact/"{% if page.path == "/contact/" %} aria-current="page"{% endif %}>Contact</a></li>
+      </ul>
+      <div class="nav-mobile-cta">
+        <a class="btn btn-red" href="/contact/#devis">Demander un devis</a>
+        <a class="btn btn-line" href="tel:+33760179824">{{ icon("phone") }} 07 60 17 98 24</a>
+      </div>
+    </nav>
+    <div class="header-cta">
+      <a class="tel" href="tel:+33760179824">{{ icon("phone") }} 07 60 17 98 24</a>
+      <a class="btn btn-red" href="/contact/#devis">Demander un devis</a>
+    </div>
+  </div>
+</header>
+
+<main id="contenu">
+{% block main %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="footer-logo" href="/">
+          <span class="mark"><img src="/assets/img/logo-mark.svg" alt="" width="30" height="37"></span>
+          <span class="wordmark"><span class="r">D</span>ir<span class="b">e</span>ct<span class="r">R</span>en<span class="b">o</span>va</span>
+        </a>
+        <p>Rénovation intérieure en Seine-et-Marne, Essonne et Val-de-Marne. Un seul interlocuteur, du devis aux finitions.</p>
+      </div>
+      <div>
+        <h2>Services</h2>
+        <ul>{% for s in services %}<li><a href="/{{ s.slug }}/">{{ s.name }}</a></li>{% endfor %}</ul>
+      </div>
+      <div>
+        <h2>Entreprise</h2>
+        <ul>
+          <li><a href="/realisations/">Réalisations</a></li>
+          <li><a href="/zones-d-intervention/">Zones d'intervention</a></li>
+          <li><a href="/contact/">Contact et devis</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Coordonnées</h2>
+        <ul>
+          <li><a href="tel:+33760179824">07 60 17 98 24</a></li>
+          <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+          <li>4 Square de Belle Dame<br>77240 Cesson</li>
+          <li>Disponible 24h/24, 7j/7</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>© {{ site.year }} DirectRenova, Gaspar Pastor Calderon EI. SIRET 987 554 144 00012</span>
+      <ul>
+        <li><a href="/mentions-legales/">Mentions légales</a></li>
+        <li><a href="/politique-de-confidentialite/">Politique de confidentialité</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <a class="btn btn-line" href="tel:+33760179824">{{ icon("phone") }} Appeler</a>
+  <a class="btn btn-red" href="/contact/#devis">Devis gratuit</a>
+</div>
+{% block scripts %}{% endblock %}
+<script src="/assets/js/site.js?v={{ site.version }}" defer></script>
+</body>
+</html>

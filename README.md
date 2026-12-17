@@ -1,0 +1,33 @@
+# DirectRenova — сайт
+
+Статический сайт (HTML/CSS/JS) + `contact.php` для формы заявки. Хостинг: OVH (мутуализированный).
+
+## Структура
+
+- `templates/` — шаблоны Jinja2 (общий каркас `base.html`, страницы, блоки `_*.html`)
+- `build.py` — все тексты и данные (услуги, коммуны, отзывы) + сборка в `public/`
+- `assets/` — CSS, JS, шрифт Bricolage Grotesque (self-hosted), логотип SVG, фото объектов (WebP 800/1600)
+- `static/` — `.htaccess` (HTTPS/www, 301 со старых адресов Wix), `.ovhconfig` (PHP 8.3), `contact.php`, robots, favicons
+- `public/` — **готовый сайт**, его содержимое загружается в папку `www/` на OVH
+
+## Сборка и просмотр
+
+```bash
+pip3 install jinja2
+python3 build.py
+cd public && python3 -m http.server 8765   # http://localhost:8765
+```
+
+## Выгрузка на OVH
+
+Загрузить содержимое `public/` (включая скрытые `.htaccess` и `.ovhconfig`) в `www/` по FTP/SFTP.
+
+Форма: `contact.php` отправляет письмо через `mail()` на directrenova@hotmail.com.
+- Адрес отправителя `site@directrenova.com` должен существовать на OVH (ящик или алиас), иначе письма могут попадать в спам.
+- Подозрительные заявки не отклоняются, а помечаются `[Spam probable]` в теме письма.
+- Cloudflare Turnstile (опционально): создать `www/contact-config.php` с `<?php return ['turnstile' => 'SECRET'];` и добавить виджет в форму.
+- Если письмо не ушло, заявка дописывается в `../devis-non-envoyes.log` (вне `www/`).
+
+## Фото
+
+Исходники с Wix конвертируются скриптом `tools/tools_images.py`. ИИ-картинки и стоковые изображения со старого сайта не используются.

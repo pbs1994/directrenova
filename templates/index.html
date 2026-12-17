@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon, picture, compare, quote_form %}
+{% block main %}
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1><span class="line">Votre intérieur</span> <span class="line">rénové de A à Z.</span></h1>
+      <p class="lead">Salle de bains, peinture, cloisons, sols : DirectRenova prend en charge votre rénovation intérieure du début à la fin, avec un seul interlocuteur. En Seine-et-Marne, Essonne et Val-de-Marne.</p>
+      <div class="hero-actions">
+        <a class="btn btn-red" href="#devis">Demander un devis gratuit</a>
+        <a class="btn btn-line" href="tel:+33760179824">{{ icon("phone") }} 07 60 17 98 24</a>
+      </div>
+      <ul class="facts">
+        <li><strong>4,9/5 <span class="stars" aria-hidden="true">★★★★★</span></strong><span>18 avis Google</span></li>
+        <li><strong>Gratuit</strong><span>Visite et devis</span></li>
+        <li><strong>77, 91, 94</strong><span>{{ communes|length }} communes desservies</span></li>
+      </ul>
+    </div>
+    {{ compare("sdb-avant", "sdb-apres", "Salle de bains sous combles en cours de rénovation : pose de la baignoire et du meuble vasque", "La même salle de bains terminée : baignoire, meuble vasque bois, faïence grise et sol imitation parquet", "Salle de bains sous combles. Faites glisser pour comparer.", intro=True, loading="eager") }}
+  </div>
+</section>
+
+<section class="section band-white" id="services" aria-labelledby="services-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="services-title">Six métiers, un seul interlocuteur.</h2>
+      <p>Peinture, plâtrerie, sols, salles de bains, cuisines, création de pièces : nos artisans prennent en charge l'ensemble du chantier, de la préparation aux finitions.</p>
+    </div>
+    <div class="services">
+      <ul class="service-list">
+        {% for s in services %}
+        <li>
+          <a class="service-link{% if loop.first %} is-active{% endif %}" href="/{{ s.slug }}/">
+            <span class="swatch sw-{{ s.color }}"></span>
+            <div><h3>{{ s.name }}</h3><p>{{ s.summary }}</p></div>
+            <span class="go">{{ icon("arrow") }}</span>
+            {{ picture(s.cover, s.cover_alt, sizes="100vw", cls="service-thumb") }}
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+      <figure class="service-visual" style="margin:0" aria-hidden="true">
+        {% for s in services %}{{ picture(s.cover, "", sizes="40vw", cls="is-active" if loop.first else "", extra='data-caption="' ~ s.cover_alt ~ '"') }}
+        {% endfor %}
+        <figcaption>{{ services[0].cover_alt }}</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section band-ink" aria-labelledby="process-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="process-title">Comment se déroule un chantier.</h2>
+      <p>Quatre étapes, un contact unique du premier appel à la remise des clés.</p>
+    </div>
+    <ol class="steps">
+      {% for st in steps %}
+      <li><span class="step-num">{{ loop.index }}</span><div><h3>{{ st.t }}</h3><p>{{ st.d }}</p></div></li>
+      {% endfor %}
+    </ol>
+    <div class="promise">
+      {% for p in promises %}<div><h3>{{ p.t }}</h3><p>{{ p.d }}</p></div>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="real-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="real-title">Chantiers récents.</h2>
+      <p>Photos prises sur nos chantiers, sans retouche. <a class="link" href="/realisations/">Voir toutes les réalisations</a></p>
+    </div>
+    <div class="mosaic">
+      {% for m in mosaic %}<a href="/realisations/">{{ picture(m.img, m.alt, sizes="(max-width: 760px) 50vw, 40vw") }}<span>{{ m.label }}</span></a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section band-white" aria-labelledby="avis-title">
+  <div class="wrap">
+    <div class="reviews-head">
+      <h2 id="avis-title">Ce qu'en disent nos clients.</h2>
+      <div class="rating">
+        <span class="rating-score">4,9<small>/5</small></span>
+        <div><span class="stars" aria-hidden="true">★★★★★</span><p>18 avis sur Google</p></div>
+      </div>
+    </div>
+    <div class="reviews">
+      {% for r in reviews %}
+      <figure class="review"><blockquote>{{ r.text }}</blockquote><figcaption>{{ r.name }} <span class="stars" aria-label="5 étoiles sur 5">★★★★★</span></figcaption></figure>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="zones-title">
+  <div class="wrap zones">
+    <div>
+      <h2 id="zones-title">Intervenons-nous chez vous ?</h2>
+      <p class="lead" style="margin-top:20px">Basés à Cesson, nous intervenons en Seine-et-Marne et dans les secteurs voisins de l'Essonne et du Val-de-Marne.</p>
+      {% include "_checker.html" %}
+    </div>
+    {% include "_depts.html" %}
+  </div>
+</section>
+
+<section class="section band-white" id="devis" aria-labelledby="devis-title">
+  <div class="wrap quote">
+    <div class="quote-aside">
+      <h2 id="devis-title">Décrivez votre projet.</h2>
+      <p class="lead" style="margin-top:20px">Quatre questions, une minute. Nous vous rappelons pour fixer une visite et établir un devis détaillé, gratuit et sans engagement.</p>
+      {% include "_contact_lines.html" %}
+    </div>
+    {{ quote_form(services) }}
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script>window.DR_COMMUNES={{ communes_json|safe }};</script>{% endblock %}

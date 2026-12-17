@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="page-hero">
+  <div class="wrap">
+    {% include "_crumbs.html" %}
+    <h1>{{ page.h1 }}</h1>
+    <div class="prose">{{ body|safe }}</div>
+  </div>
+</section>
+{% endblock %}

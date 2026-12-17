@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="page-hero">
+  <div class="wrap zones">
+    <div>
+      {% include "_crumbs.html" %}
+      <h1>Nous intervenons dans le 77, le 91 et le 94.</h1>
+      <p class="lead">Basés à Cesson, nous intervenons en Seine-et-Marne et dans les secteurs voisins de l'Essonne et du Val-de-Marne. Déplacement et devis gratuits.</p>
+      {% include "_checker.html" %}
+    </div>
+    {% include "_depts.html" %}
+  </div>
+</section>
+{% include "_cta.html" %}
+{% endblock %}
+{% block scripts %}<script>window.DR_COMMUNES={{ communes_json|safe }};</script>{% endblock %}

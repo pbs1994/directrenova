@@ -1,0 +1,9 @@
+{% from "_macros.html" import icon %}
+<dialog class="lightbox" aria-label="Photo agrandie">
+  <div class="lightbox-inner">
+    <figure style="margin:0"><img src="data:," alt=""><p></p></figure>
+    <button class="lb-btn lb-close" type="button" aria-label="Fermer">{{ icon("close") }}</button>
+    <button class="lb-btn lb-prev" type="button" aria-label="Photo précédente">{{ icon("left") }}</button>
+    <button class="lb-btn lb-next" type="button" aria-label="Photo suivante">{{ icon("right") }}</button>
+  </div>
+</dialog>

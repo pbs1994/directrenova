@@ -1,0 +1,8 @@
+<div class="depts">
+  {% for d in depts %}
+  <div class="dept">
+    <h3><b class="c{{ d.code }}">{{ d.code }}</b> {{ d.name }}</h3>
+    <ul class="communes">{% for c in d.communes %}<li>{{ c }}</li>{% endfor %}</ul>
+  </div>
+  {% endfor %}
+</div>

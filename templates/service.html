@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon, picture, compare %}
+{% block main %}
+<section class="page-hero">
+  <div class="wrap">
+    {% include "_crumbs.html" %}
+    <div class="svc-hero">
+      <div>
+        <p class="svc-tag"><span class="swatch sw-{{ svc.color }}"></span>Service</p>
+        <h1>{{ svc.h1 }}</h1>
+        <p class="lead">{{ svc.intro }}</p>
+        <div class="hero-actions" style="margin:28px 0 0">
+          <a class="btn btn-red" href="/contact/?travaux={{ svc.short|urlencode }}#devis">Demander un devis</a>
+          <a class="btn btn-line" href="tel:+33760179824">{{ icon("phone") }} 07 60 17 98 24</a>
+        </div>
+      </div>
+      <div class="cover">{{ picture(svc.cover, svc.cover_alt, loading="eager") }}</div>
+    </div>
+  </div>
+</section>
+
+<section class="section band-white" aria-labelledby="scope-title">
+  <div class="wrap scope">
+    <div>
+      <h2 id="scope-title" style="font-size:var(--step-3)">Ce que comprend la prestation.</h2>
+      <p class="muted" style="margin-top:18px">{{ svc.scope_note }}</p>
+    </div>
+    <ul class="scope-list">
+      {% for it in svc.includes %}<li>{{ icon("check") }}<div><strong>{{ it[0] }}</strong><span>{{ it[1] }}</span></div></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+{% if svc.pair %}
+<section class="section" aria-labelledby="pair-title">
+  <div class="wrap">
+    <div class="pair-split">
+      <div><h2 id="pair-title">Pendant et après.</h2><p class="lead">{{ svc.pair.text }}</p></div>
+      <div>{{ compare(svc.pair.before, svc.pair.after, svc.pair.alt_before, svc.pair.alt_after, svc.pair.caption) }}</div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section{% if svc.pair %} band-white{% endif %}" aria-labelledby="photos-title">
+  <div class="wrap">
+    <div class="section-head"><h2 id="photos-title" style="font-size:var(--step-3)">Sur nos chantiers.</h2><p><a class="link" href="/realisations/">Toutes les réalisations</a></p></div>
+    <div class="gallery">
+      {% for g in svc.gallery %}
+      <figure class="gallery-item" data-cat="{{ svc.slug }}" data-full="/assets/img/chantiers/{{ g.img }}-1600.webp">
+        <button type="button" aria-label="Agrandir : {{ g.alt }}">{{ picture(g.img, g.alt, sizes="(max-width: 700px) 100vw, 33vw") }}</button>
+        <figcaption>{{ g.alt }}</figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% include "_lightbox.html" %}
+
+<section class="section" aria-labelledby="other-title">
+  <div class="wrap">
+    <h2 id="other-title" style="font-size:var(--step-2);margin-bottom:24px">Nos autres services</h2>
+    <div class="other-services">
+      {% for s in services if s.slug != svc.slug %}<a href="/{{ s.slug }}/">{{ picture(s.cover, "", sizes="20vw") }}<span>{{ s.name }}</span></a>{% endfor %}
+    </div>
+  </div>
+</section>
+{% include "_cta.html" %}
+{% endblock %}

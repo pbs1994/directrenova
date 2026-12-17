@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon, picture %}
+{% block main %}
+<section class="page-hero">
+  <div class="wrap">
+    {% include "_crumbs.html" %}
+    <h1>Nos services de rénovation intérieure.</h1>
+    <p class="lead">Six métiers coordonnés par un seul interlocuteur. Chaque prestation peut être réalisée seule ou dans le cadre d'une rénovation complète.</p>
+  </div>
+</section>
+<section class="section band-white" style="padding-top:clamp(40px,6vw,80px)">
+  <div class="wrap">
+    <div class="services">
+      <ul class="service-list">
+        {% for s in services %}
+        <li>
+          <a class="service-link{% if loop.first %} is-active{% endif %}" href="/{{ s.slug }}/">
+            <span class="swatch sw-{{ s.color }}"></span>
+            <div><h2 class="h3" style="font-size:clamp(1.45rem,2.6vw,2.1rem);line-height:1.1">{{ s.name }}</h2><p>{{ s.summary }}</p></div>
+            <span class="go">{{ icon("arrow") }}</span>
+            {{ picture(s.cover, s.cover_alt, sizes="100vw", cls="service-thumb") }}
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+      <figure class="service-visual" style="margin:0" aria-hidden="true">
+        {% for s in services %}{{ picture(s.cover, "", sizes="40vw", cls="is-active" if loop.first else "", extra='data-caption="' ~ s.cover_alt ~ '"') }}
+        {% endfor %}
+        <figcaption>{{ services[0].cover_alt }}</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+{% include "_cta.html" %}
+{% endblock %}
