@@ -90,7 +90,7 @@
     var wipe = $(".show-wipe", show);
     var svc = $(".show-svc", show), lab = $(".show-label", show);
     var pauseBtn = $(".show-pause", show);
-    var labels = dots.map(function (d) { return d.getAttribute("aria-label").replace(/^Photo \d+ : /, ""); });
+    var labels = dots.map(function (d) { return d.getAttribute("aria-label").replace(/^Photo\s*\d+\s*:\s*/, ""); });
     var svcs = slides.map(function (s, i) { return s.getAttribute("data-svc") || ""; });
     var cur = 0, timer = null, DUR = 5500, paused = reduce;
     show.style.setProperty("--dur", DUR + "ms");
