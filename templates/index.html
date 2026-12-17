@@ -11,7 +11,7 @@
         <a class="btn btn-line" href="tel:+33760179824">{{ icon("phone") }} 07 60 17 98 24</a>
       </div>
       <ul class="facts">
-        <li><strong><span data-count="4.9" data-decimals="1">4,9</span>/5</strong><span>18 avis Google</span></li>
+        <li><strong><span data-count="4.9" data-decimals="1">4,9</span>/5</strong><a class="g-link" href="{{ site.google }}" target="_blank" rel="noopener">18 avis Google</a></li>
         <li><strong data-count="6">6</strong><span>métiers coordonnés</span></li>
         <li><strong data-count="{{ communes|length }}">{{ communes|length }}</strong><span>communes desservies</span></li>
       </ul>
@@ -99,7 +99,7 @@
       <h2 id="avis-title">Ce qu'en disent nos clients.</h2>
       <div class="rating">
         <span class="rating-score"><span data-count="4.9" data-decimals="1">4,9</span><small>/5</small></span>
-        <div><span class="stars" aria-hidden="true">★★★★★</span><p>18 avis sur Google</p></div>
+        <div><span class="stars" aria-hidden="true">★★★★★</span><p><a class="g-link" href="{{ site.google }}" target="_blank" rel="noopener">18 avis sur Google</a></p></div>
       </div>
     </div>
     <div class="reviews">
@@ -107,6 +107,7 @@
       <figure class="review"><blockquote>{{ r.text }}</blockquote><figcaption><span class="avatar" aria-hidden="true">{{ r.name[0] }}</span>{{ r.name }} <span class="stars" aria-label="5 étoiles sur 5">★★★★★</span></figcaption></figure>
       {% endfor %}
     </div>
+    <p class="reviews-more"><a class="btn btn-line" href="{{ site.google }}" target="_blank" rel="noopener">Lire tous les avis sur Google {{ icon("arrow") }}</a></p>
   </div>
 </section>
 

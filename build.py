@@ -22,6 +22,7 @@ OUT = ROOT / "public"
 SITE = {
     "url": "https://www.directrenova.com",
     "email": "directrenova@hotmail.com",
+    "google": "https://www.google.com/maps?cid=12270250163001337065",
     "year": 2026,
     "version": time.strftime("%Y%m%d%H%M"),
 }
@@ -96,6 +97,8 @@ def schema():
         "telephone": "+33760179824",
         "email": SITE["email"],
         "founder": {"@type": "Person", "name": "Gaspar Pastor Calderon"},
+        "hasMap": SITE["google"],
+        "sameAs": [SITE["google"]],
         "address": {
             "@type": "PostalAddress", "streetAddress": "4 Square de Belle Dame", "postalCode": "77240",
             "addressLocality": "Cesson", "addressRegion": "Île-de-France", "addressCountry": "FR",
