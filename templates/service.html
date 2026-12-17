@@ -1,20 +1,15 @@
 {% extends "base.html" %}
 {% from "_macros.html" import icon, picture, svc_icon %}
 {% block main %}
-<section class="page-hero">
+<section class="banner" aria-labelledby="svc-title">
+  <div class="banner-bg">{{ picture(svc.photo, "", sizes="100vw", loading="eager", extra='fetchpriority="high"') }}</div>
   <div class="wrap">
     {% include "_crumbs.html" %}
-    <div class="svc-hero">
-      <div>
-        <span class="svc-ico">{{ svc_icon(svc.icon) }}</span>
-        <h1>{{ svc.name }}</h1>
-        <p class="lead">{{ svc.summary }}</p>
-        <div class="hero-actions">
-          <a class="btn btn-accent" href="/contact/?travaux={{ svc.short|urlencode }}#devis">Demander un devis gratuit</a>
-          <a class="btn btn-ghost" href="tel:+33760179824">{{ icon("phone") }} 07 60 17 98 24</a>
-        </div>
-      </div>
-      <div class="cover">{{ picture(svc.cover, svc.cover_alt, loading="eager", sizes="(max-width: 860px) 100vw, 45vw", extra='fetchpriority="high"') }}</div>
+    <h1 id="svc-title">{{ svc.name }}</h1>
+    <p class="lead">{{ svc.summary }}</p>
+    <div class="hero-actions">
+      <a class="btn btn-red" href="/contact/?travaux={{ svc.short|urlencode }}#devis">Demander un devis gratuit</a>
+      <a class="btn btn-white" href="tel:+33760179824">{{ icon("phone") }} 07 60 17 98 24</a>
     </div>
   </div>
 </section>
@@ -34,7 +29,7 @@
 
 <section class="section" aria-labelledby="photos-title">
   <div class="wrap">
-    <div class="head head-row"><h2 id="photos-title">Sur nos chantiers</h2><a class="link" href="/realisations/">Toutes les réalisations {{ icon("arrow") }}</a></div>
+    <div class="head"><h2 id="photos-title">Nos réalisations : {{ svc.short|lower }}</h2><p>Photos prises sur nos chantiers.</p></div>
     <div class="gallery">
       {% for g in svc.gallery %}
       <figure class="gallery-item" data-cat="{{ svc.slug }}" data-full="/assets/img/chantiers/{{ g.img }}-1600.webp">
@@ -43,15 +38,26 @@
       </figure>
       {% endfor %}
     </div>
+    <p class="center"><a class="btn btn-red" href="/realisations/">Toutes nos réalisations</a></p>
   </div>
 </section>
 {% include "_lightbox.html" %}
 
-<section class="section soft" aria-labelledby="other-title">
+<section class="section soft" aria-labelledby="process-title">
+  <div class="wrap">
+    <div class="head"><h2 id="process-title">Comment ça se passe ?</h2></div>
+    <ol class="steps steps-row">
+      {% set step_icons = ["chat", "doc", "tools", "house"] %}
+      {% for st in steps %}<li><span class="step-ico">{{ icon(step_icons[loop.index0]) }}<b>{{ loop.index }}</b></span><div><h3>{{ st.t }}</h3><p>{{ st.d }}</p></div></li>{% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="other-title">
   <div class="wrap">
     <div class="head"><h2 id="other-title">Nos autres services</h2></div>
     <div class="other-services">
-      {% for s in services if s.slug != svc.slug %}<a href="/{{ s.slug }}/"><span class="os-img">{{ picture(s.cover, "", sizes="(max-width: 860px) 50vw, 20vw") }}</span><span class="os-name">{{ s.name }}</span></a>{% endfor %}
+      {% for s in services if s.slug != svc.slug %}<a href="/{{ s.slug }}/"><span class="os-img">{{ picture(s.photo, "", sizes="(max-width: 860px) 50vw, 20vw") }}</span><span class="os-name">{{ s.name }}</span></a>{% endfor %}
     </div>
   </div>
 </section>

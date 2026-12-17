@@ -1,17 +1,30 @@
-{% from "_macros.html" import icon %}
-<section class="section pro" id="entreprises" aria-labelledby="pro-title">
-  <div class="wrap pro-grid">
-    <div>
-      <span class="pro-ico">{{ icon("building") }}</span>
-      <h2 id="pro-title">{{ pro.title }}</h2>
-      <p>{{ pro.text }}</p>
-      <div class="hero-actions">
-        <a class="btn btn-accent" href="/contact/?profil=entreprise#devis">Proposer un chantier</a>
-        <a class="btn btn-light" href="tel:+33760179824">{{ icon("phone") }} 07 60 17 98 24</a>
+{% from "_macros.html" import icon, picture %}
+<section class="split" id="entreprises" aria-label="Sous-traitance et vidéos">
+  <div class="split-half split-pro">
+    <div class="split-inner">
+      <span class="split-ico">{{ icon("building") }}</span>
+      <div>
+        <h2>{{ pro.title }}</h2>
+        <p>{{ pro.text }}</p>
+        <ul class="pro-list">{% for p in pro.points %}<li>{{ icon("check") }}{{ p }}</li>{% endfor %}</ul>
+        <a class="btn btn-red" href="/contact/?profil=entreprise#devis">Proposer un chantier</a>
       </div>
     </div>
-    <ul class="pro-list">
-      {% for p in pro.points %}<li>{{ icon("check") }}{{ p }}</li>{% endfor %}
-    </ul>
+  </div>
+  <div class="split-half split-video">
+    <div class="split-inner">
+      {% set vid = tiktok.videos[1] %}
+      <div class="tt tt-sm" data-tt="{{ vid }}">
+        <button type="button" class="tt-play" aria-label="Lire la vidéo TikTok de DirectRenova">
+          {{ picture("salon-moulures", "", sizes="200px") }}
+          <span class="tt-btn">{{ icon("play") }}</span>
+        </button>
+      </div>
+      <div>
+        <h2>Nos chantiers en vidéo</h2>
+        <p>Avant, pendant, après : suivez nos rénovations sur TikTok.</p>
+        <a class="btn btn-white" href="https://www.tiktok.com/@{{ tiktok.user }}" target="_blank" rel="noopener">{{ icon("video") }} Voir @{{ tiktok.user }}</a>
+      </div>
+    </div>
   </div>
 </section>

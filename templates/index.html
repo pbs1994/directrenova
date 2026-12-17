@@ -1,58 +1,86 @@
 {% extends "base.html" %}
-{% from "_macros.html" import icon, picture %}
+{% from "_macros.html" import icon, picture, svc_icon %}
 {% block main %}
-<section class="hero">
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-bg">{{ picture("st-salon", "", sizes="100vw", loading="eager", extra='fetchpriority="high"') }}</div>
   <div class="wrap hero-grid">
     <div class="hero-text">
-      <p class="kicker">Rénovation d'intérieur en Seine-et-Marne, Essonne et Val-de-Marne</p>
-      <h1>Votre intérieur rénové de A à Z.</h1>
+      <a class="g-badge" href="{{ site.google }}" target="_blank" rel="noopener">
+        <span class="g-score">4,9<small>/5</small></span>
+        <span class="stars" aria-hidden="true">{% for _ in range(5) %}{{ icon("star") }}{% endfor %}</span>
+        <span class="g-count">18 avis Google</span>
+      </a>
+      <h1 id="hero-title">Votre intérieur rénové de A à Z en Seine-et-Marne, Essonne et Val-de-Marne</h1>
       <p class="lead">Salle de bains à refaire, murs à repeindre, sol à changer ? DirectRenova prend en charge votre rénovation intérieure du début à la fin, avec un seul interlocuteur.</p>
-      <div class="hero-actions">
-        <a class="btn btn-accent" href="#devis">Demander un devis gratuit</a>
-        <a class="btn btn-ghost" href="tel:+33760179824">{{ icon("phone") }} 07 60 17 98 24</a>
+      <div class="hero-links">
+        <a class="btn btn-red" href="#services">Nos services</a>
+        <a class="btn btn-red" href="#realisations">Nos réalisations</a>
+        <a class="btn btn-red" href="#etapes">Comment ça marche ?</a>
       </div>
-      <ul class="trust">
-        <li>{{ icon("doc") }}Devis gratuit</li>
-        <li>{{ icon("clock") }}Disponible 24h/24, 7j/7</li>
-        <li>{{ icon("spark") }}Chantier propre</li>
-      </ul>
     </div>
 
-    <figure class="show" aria-roledescription="carrousel" aria-label="Chantiers terminés">
-      <div class="show-frame">
-        {% for s in slides %}
-        <div class="show-slide{% if loop.first %} is-active{% endif %}" data-svc="{{ s.svc }}" aria-hidden="{{ 'false' if loop.first else 'true' }}">
-          {{ picture(s.img, s.alt, sizes="(max-width: 920px) 100vw, 50vw", loading="eager" if loop.first else "lazy", extra='fetchpriority="high"' if loop.first else '') }}
+    <form class="quick" action="/contact.php" method="post" novalidate>
+      <div class="quick-form">
+        <h2>Devis gratuit</h2>
+        <p>Laissez vos coordonnées : nous vous rappelons pour fixer une visite.</p>
+        <input type="hidden" name="profil" value="particulier">
+        <div class="quick-field">
+          <label for="qk-nom">Nom</label>
+          <input id="qk-nom" name="nom" autocomplete="name" required placeholder="Votre nom">
         </div>
-        {% endfor %}
-        <a class="rating-card" href="{{ site.google }}" target="_blank" rel="noopener">
-          <span class="rc-score">4,9</span>
-          <span><span class="stars" aria-hidden="true">{% for _ in range(5) %}{{ icon("star") }}{% endfor %}</span><span class="rc-text">18 avis Google</span></span>
-        </a>
+        <div class="quick-row">
+          <div class="quick-field">
+            <label for="qk-tel">Téléphone</label>
+            <input id="qk-tel" name="telephone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="06 12 34 56 78">
+          </div>
+          <div class="quick-field">
+            <label for="qk-cp">Code postal</label>
+            <input id="qk-cp" name="code_postal" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="77240">
+          </div>
+        </div>
+        <div class="quick-field">
+          <label for="qk-travaux">Travaux</label>
+          <select id="qk-travaux" name="travaux[]">
+            <option value="">Choisir…</option>
+            {% for s in services %}<option value="{{ s.short }}">{{ s.name }}</option>{% endfor %}
+            <option value="Rénovation complète">Rénovation complète</option>
+          </select>
+        </div>
+        <div class="quick-field">
+          <label for="qk-msg">Votre projet</label>
+          <textarea id="qk-msg" name="message" rows="3" placeholder="Pièces, surface, délai souhaité…"></textarea>
+        </div>
+        <div class="hp" aria-hidden="true"><label for="qk-site">Ne pas remplir</label><input id="qk-site" name="site_web" tabindex="-1" autocomplete="off"></div>
+        <p class="quick-error" role="alert"></p>
+        <button class="btn btn-red btn-block" type="submit">Recevoir mon devis gratuit</button>
+        <p class="quick-note">Ou appelez le <a href="tel:+33760179824">07 60 17 98 24</a></p>
       </div>
-      <figcaption class="show-bar">
-        <div class="show-caption" aria-live="polite"><span class="show-svc">{{ slides[0].svc }}</span><span class="show-label">{{ slides[0].label }}</span></div>
-        <div class="show-ctrl">
-          {% for s in slides %}<button type="button" class="show-dot{% if loop.first %} is-active{% endif %}" aria-label="Photo {{ loop.index }} : {{ s.label }}" data-i="{{ loop.index0 }}"><span></span></button>{% endfor %}
-          <button type="button" class="show-pause" aria-label="Mettre en pause le défilement">{{ icon("pause") }}{{ icon("play") }}</button>
-        </div>
-      </figcaption>
-    </figure>
+      <div class="quick-done" hidden tabindex="-1">
+        <span class="qf-done-mark">{{ icon("check") }}</span>
+        <h2>Demande envoyée</h2>
+        <p>Merci. Nous vous rappelons rapidement pour convenir d'une visite.</p>
+      </div>
+    </form>
   </div>
 </section>
 
 <section class="section" aria-labelledby="intro-title">
   <div class="wrap intro">
-    <figure class="intro-photo reveal">
+    <figure class="intro-photo">
       <img src="/assets/img/equipe/gaspar-pastor.webp" width="493" height="740" alt="Gaspar Pastor Calderon, fondateur de DirectRenova" loading="lazy" decoding="async">
-      <figcaption><strong>Gaspar Pastor Calderon</strong>Fondateur de DirectRenova</figcaption>
+      <figcaption>
+        <ul>{% for s in services %}<li>{{ icon("check") }}{{ s.name }}</li>{% endfor %}</ul>
+        <p>{{ icon("pin") }}Seine-et-Marne (77), Essonne (91), Val-de-Marne (94)</p>
+      </figcaption>
     </figure>
     <div class="intro-text">
-      <h2 id="intro-title">On s'occupe de tout ce qui touche à la rénovation d'intérieur.</h2>
+      <span class="bar" aria-hidden="true"></span>
+      <h2 id="intro-title">On s'occupe de tout ce qui touche à la rénovation d'intérieur</h2>
       <p>DirectRenova accompagne particuliers et professionnels sur tous leurs projets de rénovation intérieure. Peinture et enduit, plâtrerie et isolation, pose de parquet et de carrelage, rénovation de salles de bains et de cuisines, création de chambres ou de bureaux : nos artisans expérimentés prennent en charge l'ensemble de votre chantier, de la préparation aux finitions.</p>
+      <p class="sign"><strong>Gaspar Pastor Calderon</strong>, fondateur de DirectRenova</p>
       <div class="hero-actions">
-        <a class="btn btn-dark" href="/a-propos/">Qui sommes-nous</a>
-        <a class="btn btn-ghost" href="#zones">Nos zones d'intervention</a>
+        <a class="btn btn-red" href="#devis">Demander un devis gratuit</a>
+        <a class="btn btn-line" href="/a-propos/">Qui sommes-nous</a>
       </div>
     </div>
   </div>
@@ -68,26 +96,44 @@
   </div>
 </section>
 
-<section class="section" aria-labelledby="why-title">
+<section class="why-band" aria-labelledby="why-title">
   <div class="wrap">
-    <div class="head">
-      <h2 id="why-title">Pourquoi choisir DirectRenova ?</h2>
-    </div>
+    <h2 id="why-title">Pourquoi choisir DirectRenova ?</h2>
     <ul class="why">
       {% for p in promises %}<li><span class="why-ico">{{ icon(p.i) }}</span><h3>{{ p.t }}</h3><p>{{ p.d }}</p></li>{% endfor %}
     </ul>
-    <p class="center"><a class="btn btn-accent" href="#devis">Demandez un devis gratuit</a></p>
   </div>
 </section>
 
-<section class="section soft" aria-labelledby="real-title">
+<section class="section" id="etapes" aria-labelledby="process-title">
   <div class="wrap">
-    <div class="head head-row">
-      <div><h2 id="real-title">Nos réalisations</h2><p>Photos prises sur nos chantiers.</p></div>
-      <div class="rail-ctrl">
-        <button type="button" class="rail-btn" data-dir="-1" aria-label="Photos précédentes">{{ icon("left") }}</button>
-        <button type="button" class="rail-btn" data-dir="1" aria-label="Photos suivantes">{{ icon("right") }}</button>
+    <div class="head"><h2 id="process-title">Comment ça se passe ?</h2></div>
+    <div class="process">
+      <ol class="steps">
+        {% set step_icons = ["chat", "doc", "tools", "house"] %}
+        {% for st in steps %}<li><span class="step-ico">{{ icon(step_icons[loop.index0]) }}<b>{{ loop.index }}</b></span><div><h3>{{ st.t }}</h3><p>{{ st.d }}</p></div></li>{% endfor %}
+      </ol>
+      <div class="process-video">
+        {% set vid = tiktok.videos[0] %}
+        <div class="tt" data-tt="{{ vid }}">
+          <button type="button" class="tt-play" aria-label="Lire la vidéo TikTok de DirectRenova">
+            {{ picture("sdb-douche-italienne", "", sizes="(max-width: 860px) 80vw, 340px") }}
+            <span class="tt-btn">{{ icon("play") }}</span>
+            <span class="tt-cap">Un chantier DirectRenova en vidéo</span>
+          </button>
+        </div>
+        <p class="tt-more"><a class="link" href="https://www.tiktok.com/@{{ tiktok.user }}" target="_blank" rel="noopener">Nos chantiers sur TikTok {{ icon("arrow") }}</a></p>
+        <a class="btn btn-red btn-block" href="#devis">Devis gratuit</a>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="section soft" id="realisations" aria-labelledby="real-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="real-title">Nos dernières réalisations</h2>
+      <p>Photos prises sur nos chantiers.</p>
     </div>
   </div>
   <div class="rail" tabindex="0" aria-label="Photos de chantiers, faire défiler horizontalement">
@@ -98,46 +144,43 @@
     </a>
     {% endfor %}
   </div>
-  <div class="wrap rail-foot"><div class="rail-progress" aria-hidden="true"><span></span></div><a class="link" href="/realisations/">Toutes les réalisations {{ icon("arrow") }}</a></div>
-</section>
-
-<section class="section" aria-labelledby="process-title">
-  <div class="wrap">
-    <div class="head">
-      <h2 id="process-title">Comment ça se passe</h2>
+  <div class="wrap rail-foot">
+    <div class="rail-ctrl">
+      <button type="button" class="rail-btn" data-dir="-1" aria-label="Photos précédentes">{{ icon("left") }}</button>
+      <button type="button" class="rail-btn" data-dir="1" aria-label="Photos suivantes">{{ icon("right") }}</button>
     </div>
-    <ol class="steps">
-      {% for st in steps %}<li><span class="step-num">{{ loop.index }}</span><h3>{{ st.t }}</h3><p>{{ st.d }}</p></li>{% endfor %}
-    </ol>
+    <div class="rail-progress" aria-hidden="true"><span></span></div>
+    <a class="btn btn-red" href="/realisations/">Toutes nos réalisations</a>
   </div>
 </section>
 
-<section class="section soft" aria-labelledby="avis-title">
+{% include "_pro.html" %}
+
+<section class="section" aria-labelledby="avis-title">
   <div class="wrap">
     <div class="head">
-      <h2 id="avis-title">Avis clients</h2>
+      <h2 id="avis-title">Ce que disent nos clients</h2>
       <p><a class="g-rating" href="{{ site.google }}" target="_blank" rel="noopener"><span class="stars" aria-hidden="true">{% for _ in range(5) %}{{ icon("star") }}{% endfor %}</span> 4,9/5 sur 18 avis Google</a></p>
     </div>
     <div class="reviews">
       {% for r in reviews %}
       <figure class="review">
-        <span class="stars" aria-label="5 étoiles sur 5">{% for _ in range(5) %}{{ icon("star") }}{% endfor %}</span>
+        <span class="quote" aria-hidden="true">“</span>
         <blockquote>{{ r.text }}</blockquote>
-        <figcaption><span class="avatar" aria-hidden="true">{{ r.name[0] }}</span>{{ r.name }}<small>Avis Google</small></figcaption>
+        <figcaption>{{ r.name }}<span class="stars" aria-label="5 étoiles sur 5">{% for _ in range(5) %}{{ icon("star") }}{% endfor %}</span></figcaption>
       </figure>
       {% endfor %}
     </div>
-    <p class="center"><a class="btn btn-ghost" href="{{ site.google }}" target="_blank" rel="noopener">Lire tous les avis sur Google</a></p>
+    <p class="center"><a class="btn btn-line" href="{{ site.google }}" target="_blank" rel="noopener">Lire tous les avis sur Google</a></p>
   </div>
 </section>
-
-{% include "_pro.html" %}
 
 {% include "_zones.html" %}
 
 <section class="section soft" aria-labelledby="faq-title">
   <div class="wrap faq-grid">
     <div>
+      <span class="bar" aria-hidden="true"></span>
       <h2 id="faq-title">Questions fréquentes</h2>
       <p class="muted">Une autre question ? Appelez-nous au <a class="link" href="tel:+33760179824">07 60 17 98 24</a>.</p>
     </div>
@@ -145,7 +188,7 @@
   </div>
 </section>
 
-<section class="section" id="devis" aria-labelledby="devis-title">
+<section class="section devis" id="devis" aria-labelledby="devis-title">
   <div class="wrap">
     <div class="head">
       <h2 id="devis-title">Demandez votre devis gratuit</h2>

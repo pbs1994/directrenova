@@ -3,12 +3,10 @@
   {% for s in services %}
   <li class="card">
     <a href="/{{ s.slug }}/">
-      <span class="card-img">{{ picture(s.cover, s.cover_alt, sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw") }}</span>
-      <span class="card-body">
-        <span class="card-title">{{ s.name }}</span>
-        <span class="card-text">{{ s.summary }}</span>
-        <span class="card-go">Découvrir {{ icon("arrow") }}</span>
-      </span>
+      <span class="card-img">{{ picture(s.photo, s.photo_alt, sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 33vw") }}</span>
+      <span class="card-title">{{ s.name }}</span>
+      <span class="card-text">{{ s.summary }}</span>
+      <span class="card-go">En savoir plus {{ icon("arrow") }}</span>
     </a>
   </li>
   {% endfor %}

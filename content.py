@@ -202,6 +202,18 @@ ICONS = {
 for s in SERVICES:
     s["icon"] = ICONS[s["slug"]]
 
+# Photos d'ambiance (banque d'images, licence Unsplash) : accueil et pages services.
+# Les photos de chantiers réels restent dans « Réalisations » et les galeries.
+PHOTOS = {'peinture-enduit': ('st-peinture', 'Mur repeint en blanc au rouleau'), 'renovation-salle-de-bains': ('st-sdb', 'Salle de bains claire avec baignoire îlot'), 'platrerie-isolation': ('st-enduit', 'Enduit appliqué au couteau sur un mur'), 'sols-parquet-carrelage': ('st-parquet', 'Séjour avec parquet en point de Hongrie'), 'cuisines': ('st-cuisine', 'Cuisine blanche avec îlot central'), 'amenagement-chambres-bureaux': ('st-chambre', 'Chambre lumineuse aménagée')}
+for s in SERVICES:
+    s["photo"], s["photo_alt"] = PHOTOS[s["slug"]]
+
+# Vidéos TikTok publiées par DirectRenova (@directrenova)
+TIKTOK = {"user": "directrenova", "videos": ["7539517578314616086", "7587008385174883606"]}
+
+# Bandeau d'engagements (haut de page)
+ENGAGEMENTS = [("doc", "Devis gratuit"), ("clock", "Disponible 24h/24, 7j/7"), ("tools", "Artisans expérimentés"), ("spark", "Chantier propre"), ("pin", "Interventions dans le 77, le 91 et le 94")]
+
 STEPS = [
     {"t": "Premier contact", "d": "Vous nous expliquez votre projet par téléphone ou via le formulaire. On échange sur vos besoins, vos envies et votre budget."},
     {"t": "Visite et devis gratuit", "d": "Nous nous déplaçons pour évaluer le chantier, puis nous vous remettons un devis détaillé et gratuit, sans engagement."},
