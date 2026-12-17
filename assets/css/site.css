@@ -265,6 +265,7 @@ p { margin: 0 0 1em; }
 .intro-photo li svg { width: 15px; height: 15px; color: #f2a378; flex: none; }
 .intro-photo figcaption p { margin: 0; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.2); font-weight: 500; font-size: .92rem; }
 .intro-photo figcaption p svg { width: 18px; height: 18px; color: #f2a378; flex: none; }
+.intro-affiche img { aspect-ratio: auto; object-fit: contain; }
 .intro-text h2 { margin-bottom: 22px; }
 .sign { color: var(--muted); font-size: .95rem; }
 @media (max-width: 860px) {
