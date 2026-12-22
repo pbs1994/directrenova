@@ -670,4 +670,15 @@
         });
     });
   }
+
+  /* Avant / après : glisser (souris ou doigt) ; le champ range reste pour le clavier */
+  $$(".ba-slider").forEach(function (sl) {
+    var r = $(".ba-range", sl), down = false;
+    var set = function (v) { v = Math.max(0, Math.min(100, v)); r.value = v; sl.style.setProperty("--p", v + "%"); };
+    var fromX = function (x) { var b = sl.getBoundingClientRect(); set((x - b.left) / b.width * 100); };
+    r.addEventListener("input", function () { set(+r.value); });
+    sl.addEventListener("pointerdown", function (e) { down = true; fromX(e.clientX); if (e.pointerType === "mouse") sl.setPointerCapture(e.pointerId); });
+    sl.addEventListener("pointermove", function (e) { if (down) fromX(e.clientX); });
+    ["pointerup", "pointercancel", "pointerleave"].forEach(function (t) { sl.addEventListener(t, function () { down = false; }); });
+  });
 })();

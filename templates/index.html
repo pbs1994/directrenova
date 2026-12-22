@@ -96,16 +96,11 @@
   <div class="wrap">
     <div class="head"><h2 id="ba-title">Avant / après</h2><p>Les mêmes pièces, avant le chantier et à la livraison.</p></div>
   </div>
-  <div class="rail ba-rail" tabindex="0" aria-label="Avant / après, faire défiler horizontalement">
-    {% for p in avant_apres[:6] %}{{ ba_card(p) }}{% endfor %}
-  </div>
-  <div class="wrap rail-foot">
-    <div class="rail-ctrl">
-      <button type="button" class="rail-btn" data-dir="-1" aria-label="Précédent">{{ icon("left") }}</button>
-      <button type="button" class="rail-btn" data-dir="1" aria-label="Suivant">{{ icon("right") }}</button>
+  <div class="wrap">
+    <div class="ba-grid ba-grid-3">
+      {% for p in avant_apres[:3] %}{{ ba_card(p, sizes="(max-width: 760px) 100vw, 400px") }}{% endfor %}
     </div>
-    <div class="rail-progress" aria-hidden="true"><span></span></div>
-    <a class="btn btn-red" href="/realisations/#avant-apres">Tous les avant / après</a>
+    <p class="center"><a class="btn btn-red" href="/realisations/#avant-apres">Tous les avant / après</a></p>
   </div>
 </section>
 

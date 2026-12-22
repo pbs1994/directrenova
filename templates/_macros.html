@@ -35,11 +35,14 @@
 {%- endmacro %}
 
 
-{% macro ba_card(p, sizes="(max-width: 700px) 45vw, 280px") -%}
+{% macro ba_card(p, sizes="(max-width: 760px) 100vw, 600px") -%}
 <figure class="ba">
-  <div class="ba-pair">
-    <div class="ba-img">{{ picture("aa-" ~ p.n ~ "-avant", p.t ~ " avant les travaux", sizes=sizes) }}<span class="ba-tag">Avant</span></div>
-    <div class="ba-img">{{ picture("aa-" ~ p.n ~ "-apres", p.t ~ " après les travaux", sizes=sizes) }}<span class="ba-tag ba-tag-after">Après</span></div>
+  <div class="ba-slider" style="--p:50%">
+    {{ picture("aa-" ~ p.n ~ "-apres", p.t ~ " après les travaux", sizes=sizes, cls="ba-after") }}
+    <div class="ba-before">{{ picture("aa-" ~ p.n ~ "-avant", p.t ~ " avant les travaux", sizes=sizes) }}</div>
+    <span class="ba-tag">Avant</span><span class="ba-tag ba-tag-after">Après</span>
+    <span class="ba-handle" aria-hidden="true"><span class="ba-knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span></span>
+    <input class="ba-range" type="range" min="0" max="100" step="5" value="50" aria-label="Comparer avant et après : {{ p.t }}">
   </div>
   <figcaption><strong>{{ p.t }}</strong>{{ p.d }}</figcaption>
 </figure>
