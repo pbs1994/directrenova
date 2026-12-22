@@ -126,6 +126,29 @@ def french_spacing(html):
     return html
 
 
+def bust_assets():
+    """Ajoute ?v=<empreinte> à chaque fichier de /assets/ cité dans le HTML et le CSS.
+    Les fichiers sont servis avec un cache d'un an (immutable) : sans cela, une photo
+    remplacée sous le même nom resterait l'ancienne chez les visiteurs."""
+    import hashlib, re
+    cache = {}
+    def ver(rel):
+        if rel not in cache:
+            f = ROOT / rel.lstrip("/")
+            cache[rel] = hashlib.md5(f.read_bytes()).hexdigest()[:8] if f.is_file() else None
+        return cache[rel]
+    pat = re.compile(r'(/assets/[A-Za-z0-9_./-]+\.(?:webp|jpe?g|png|svg|avif|mp4|webm|woff2))(?![?\w])')
+    def sub(m):
+        v = ver(m.group(1))
+        return f"{m.group(1)}?v={v}" if v else m.group(1)
+    files = list(OUT.rglob("*.html")) + list((OUT / "assets" / "css").glob("*.css"))
+    for f in files:
+        t = f.read_text(encoding="utf-8")
+        n = pat.sub(sub, t)
+        if n != t:
+            f.write_text(n, encoding="utf-8")
+
+
 def main():
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -219,6 +242,7 @@ def main():
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "\n</urlset>\n",
         encoding="utf-8")
+    bust_assets()
     print(f"{len(pages)} pages indexables générées dans {OUT}")
 
 
