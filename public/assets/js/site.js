@@ -619,6 +619,12 @@
   }
 
   /* Vidéo du héros : version portrait sur mobile ; rien n'est chargé si l'animation est réduite ou en mode économie de données */
+  /* Héros à la hauteur exacte de l'écran, sous le bandeau et l'en-tête */
+  var heroEl = $(".hero");
+  if (heroEl) {
+    var setTop = function () { document.documentElement.style.setProperty("--hero-top", heroEl.getBoundingClientRect().top + window.scrollY + "px"); };
+    setTop(); window.addEventListener("resize", setTop);
+  }
   var hv = $(".hero-video");
   if (hv) {
     var mob = matchMedia("(max-width: 760px)").matches;
