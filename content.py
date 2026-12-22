@@ -224,6 +224,21 @@ TIKTOK = {"user": "directrenova", "videos": [
 # Bandeau d'engagements (haut de page)
 ENGAGEMENTS = [("doc", "Devis gratuit"), ("clock", "Disponible 24h/24, 7j/7"), ("tools", "Artisans expérimentés"), ("spark", "Chantier propre"), ("pin", "Interventions dans le 77, le 91 et le 94")]
 
+# Avant / après : paires envoyées par le client (mêmes pièces), assets/img/avant-apres/aa-<nom>-avant|apres
+# (nom, titre, ce qui a été fait, services concernés)
+AVANT_APRES = [
+    ("sdb-combles-marbre", "Salle de bains sous combles", "Dépose complète, faïence effet marbre, baignoire, receveur de douche et carrelage grand format.", ["renovation-salle-de-bains"]),
+    ("salon-parquet", "Séjour", "Murs préparés et repeints, pose d'un parquet sur toute la pièce.", ["peinture-enduit", "sols-parquet-carrelage"]),
+    ("chambre-combles", "Chambre sous combles", "Bandes, enduit et peinture des rampants, pose du sol stratifié.", ["peinture-enduit", "sols-parquet-carrelage", "amenagement-chambres-bureaux"]),
+    ("sdb-baignoire-douche", "Salle de bains", "Ancienne baignoire balnéo déposée, faïence grand format, baignoire et douche côte à côte.", ["renovation-salle-de-bains"]),
+    ("couloir-chevron", "Couloir et chambre", "Cloisons en plaques de plâtre, peinture et parquet en point de Hongrie.", ["platrerie-isolation", "sols-parquet-carrelage", "amenagement-chambres-bureaux"]),
+    ("sdb-combles-bleue", "Salle de bains sous combles", "Faïence bleue, baignoire, meuble vasque bois et sol effet parquet.", ["renovation-salle-de-bains"]),
+    ("piece-isolee", "Pièce isolée et doublée", "Ossature métallique, isolant, doublage, plafond avec spots et sol stratifié.", ["platrerie-isolation", "amenagement-chambres-bureaux", "sols-parquet-carrelage"]),
+    ("sdb-beige", "Salle d'eau", "Murs repris, faïence, douche avec paroi vitrée, meuble vasque et sol effet bois.", ["renovation-salle-de-bains"]),
+    ("escalier-blanc", "Cage d'escalier", "Enduit, ponçage et mise en peinture des murs et de l'escalier.", ["peinture-enduit"]),
+]
+AVANT_APRES = [{"n": n, "t": t, "d": d, "svc": svc} for n, t, d, svc in AVANT_APRES]
+
 STEPS = [
     {"t": "Premier contact", "d": "Vous nous expliquez votre projet par téléphone ou via le formulaire. On échange sur vos besoins, vos envies et votre budget."},
     {"t": "Visite et devis gratuit", "d": "Nous nous déplaçons pour évaluer le chantier, puis nous vous remettons un devis détaillé et gratuit, sans engagement."},

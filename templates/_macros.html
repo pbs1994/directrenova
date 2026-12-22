@@ -30,7 +30,17 @@
 {% macro svc_icon(paths) -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ paths|safe }}</svg>{%- endmacro %}
 
 {% macro picture(name, alt, sizes="(max-width: 920px) 100vw, 50vw", cls="", loading="lazy", extra="") -%}
-{%- set d = "ambiance" if name.startswith("st-") else "chantiers" -%}
+{%- set d = "ambiance" if name.startswith("st-") else ("avant-apres" if name.startswith("aa-") else "chantiers") -%}
 <img src="/assets/img/{{ d }}/{{ name }}-800.webp" srcset="/assets/img/{{ d }}/{{ name }}-800.webp 800w, /assets/img/{{ d }}/{{ name }}-1600.webp 1600w" sizes="{{ sizes }}" alt="{{ alt }}" {% if cls %}class="{{ cls }}" {% endif %}loading="{{ loading }}" decoding="async" {{ extra|safe }}>
 {%- endmacro %}
 
+
+{% macro ba_card(p, sizes="(max-width: 700px) 45vw, 280px") -%}
+<figure class="ba">
+  <div class="ba-pair">
+    <div class="ba-img">{{ picture("aa-" ~ p.n ~ "-avant", p.t ~ " avant les travaux", sizes=sizes) }}<span class="ba-tag">Avant</span></div>
+    <div class="ba-img">{{ picture("aa-" ~ p.n ~ "-apres", p.t ~ " après les travaux", sizes=sizes) }}<span class="ba-tag ba-tag-after">Après</span></div>
+  </div>
+  <figcaption><strong>{{ p.t }}</strong>{{ p.d }}</figcaption>
+</figure>
+{%- endmacro %}

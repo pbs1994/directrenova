@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_macros.html" import icon, picture, svc_icon %}
+{% from "_macros.html" import icon, picture, svc_icon, ba_card %}
 {% block main %}
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero-bg">{{ picture("st-salon", "", sizes="100vw", loading="eager", extra='fetchpriority="high"') }}</div>
@@ -89,6 +89,23 @@
       <p>Chaque prestation peut être réalisée seule ou dans le cadre d'une rénovation complète.</p>
     </div>
     {% include "_cards.html" %}
+  </div>
+</section>
+
+<section class="section" id="avant-apres" aria-labelledby="ba-title">
+  <div class="wrap">
+    <div class="head"><h2 id="ba-title">Avant / après</h2><p>Les mêmes pièces, avant le chantier et à la livraison.</p></div>
+  </div>
+  <div class="rail ba-rail" tabindex="0" aria-label="Avant / après, faire défiler horizontalement">
+    {% for p in avant_apres[:6] %}{{ ba_card(p) }}{% endfor %}
+  </div>
+  <div class="wrap rail-foot">
+    <div class="rail-ctrl">
+      <button type="button" class="rail-btn" data-dir="-1" aria-label="Précédent">{{ icon("left") }}</button>
+      <button type="button" class="rail-btn" data-dir="1" aria-label="Suivant">{{ icon("right") }}</button>
+    </div>
+    <div class="rail-progress" aria-hidden="true"><span></span></div>
+    <a class="btn btn-red" href="/realisations/#avant-apres">Tous les avant / après</a>
   </div>
 </section>
 

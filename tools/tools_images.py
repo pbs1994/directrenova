@@ -1,7 +1,9 @@
 """Convert original chantier photos to WebP (1600w + 800w). Run once: python3 tools_images.py <src_dir>"""
 import sys, os
 import math
-from PIL import Image, ImageOps, ImageStat, ImageEnhance
+from PIL import Image, ImageOps
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from tools_enhance import enhance
 SRC = sys.argv[1]
 MAP = {
  "sdb-avant": "c51682cede7b4f2699044ee1e3311752~mv2.png",
@@ -37,21 +39,12 @@ MAP["couloir-combles"] = "6cb725e49ffa4d6bb64e0805e3d18b8f~mv2.png"
 OUT = "assets/img/chantiers"
 
 
-def tone(im):
-    """Éclaircit doucement les photos sombres (gamma sur les tons moyens, hautes lumières préservées)."""
-    mean = ImageStat.Stat(im.convert("L")).mean[0]
-    if mean < 145:
-        g = max(0.78, math.log(150 / 255) / math.log(mean / 255))
-        lut = [round(255 * (i / 255) ** g) for i in range(256)]
-        im = im.point(lut * 3)
-    return ImageEnhance.Color(im).enhance(1.04)
 os.makedirs(OUT, exist_ok=True)
 for name, f in MAP.items():
-    im = ImageOps.exif_transpose(Image.open(os.path.join(SRC, "d96bb0_" + f))).convert("RGB")
-    im = tone(im)
+    im = enhance(Image.open(os.path.join(SRC, "d96bb0_" + f)))
     for w in (1600, 800):
         c = im.copy()
         if c.width > w:
             c = c.resize((w, round(c.height * w / c.width)), Image.LANCZOS)
-        c.save(f"{OUT}/{name}-{w}.webp", "WEBP", quality=78, method=6)
+        c.save(f"{OUT}/{name}-{w}.webp", "WEBP", quality=82, method=6)
     print(name, im.size)

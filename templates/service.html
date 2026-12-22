@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_macros.html" import icon, picture, svc_icon %}
+{% from "_macros.html" import icon, picture, svc_icon, ba_card %}
 {% block main %}
 <section class="banner" aria-labelledby="svc-title">
   <div class="banner-bg">{{ picture(svc.photo, "", sizes="100vw", loading="eager", extra='fetchpriority="high"') }}</div>
@@ -27,7 +27,19 @@
   </div>
 </section>
 
-<section class="section" aria-labelledby="photos-title">
+{% set pairs = avant_apres|selectattr("svc", "contains", svc.slug)|list %}
+{% if pairs %}
+<section class="section" id="avant-apres" aria-labelledby="ba-title">
+  <div class="wrap">
+    <div class="head"><h2 id="ba-title">Avant / après</h2><p>Les mêmes pièces, avant le chantier et à la livraison.</p></div>
+    <div class="ba-grid">
+      {% for p in pairs[:4] %}{{ ba_card(p) }}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section{% if pairs %} soft{% endif %}" aria-labelledby="photos-title">
   <div class="wrap">
     <div class="head"><h2 id="photos-title">Nos réalisations : {{ svc.short|lower }}</h2><p>Photos prises sur nos chantiers.</p></div>
     <div class="gallery">
