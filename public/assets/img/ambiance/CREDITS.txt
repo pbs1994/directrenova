@@ -3,7 +3,7 @@ st-salon: https://unsplash.com/photos/TPzXRLb64XM — Tile Merchant Ireland (a l
 st-sejour: https://unsplash.com/photos/pkIJXMezi_E — Bailey Alexander (a living room filled with furniture and a fire place)
 st-sdb: https://unsplash.com/photos/Aac7IlKnYX8 — Steven Ungermann (white ceramic bathtub near green potted plant)
 st-peinture: https://unsplash.com/photos/fXW5QG1Rk60 (empty room with grey walls, hardwood floors and a large window)
-st-enduit: https://unsplash.com/photos/XPVaYqw08qU (empty room with a lot of windows, recessed ceiling lights)
+st-enduit: https://unsplash.com/photos/SF9Nf6L9Hh0 (a room with a wood floor and a window)
 st-parquet: https://unsplash.com/photos/1zfwTK7oETU — Sayless studios (Modern living room with herringbone wood floor and artwork)
 st-parquet-2: https://unsplash.com/photos/GctCfIx8taQ — Rumman Amin (brown wooden seat on brown wooden parquet floor)
 st-cuisine: https://unsplash.com/photos/o-uPDNNSsDA — Zac Gudakov (a large kitchen with a marble island and white cabinets)

@@ -204,7 +204,7 @@ for s in SERVICES:
 
 # Photos d'ambiance (banque d'images, licence Unsplash) : accueil et pages services.
 # Les photos de chantiers réels restent dans « Réalisations » et les galeries.
-PHOTOS = {'peinture-enduit': ('st-peinture', 'Séjour repeint, murs gris clair et parquet'), 'renovation-salle-de-bains': ('st-sdb', 'Salle de bains claire avec baignoire îlot'), 'platrerie-isolation': ('st-enduit', 'Pièce lumineuse avec faux plafond et spots encastrés'), 'sols-parquet-carrelage': ('st-parquet', 'Séjour avec parquet en point de Hongrie'), 'cuisines': ('st-cuisine', 'Cuisine blanche avec îlot central'), 'amenagement-chambres-bureaux': ('st-chambre', 'Chambre lumineuse aménagée')}
+PHOTOS = {'peinture-enduit': ('st-peinture', 'Séjour repeint, murs gris clair et parquet'), 'renovation-salle-de-bains': ('st-sdb', 'Salle de bains claire avec baignoire îlot'), 'platrerie-isolation': ('st-enduit', 'Pièce blanche avec faux plafond, spots et parquet clair'), 'sols-parquet-carrelage': ('st-parquet', 'Séjour avec parquet en point de Hongrie'), 'cuisines': ('st-cuisine', 'Cuisine blanche avec îlot central'), 'amenagement-chambres-bureaux': ('st-chambre', 'Chambre lumineuse aménagée')}
 for s in SERVICES:
     s["photo"], s["photo_alt"] = PHOTOS[s["slug"]]
 
