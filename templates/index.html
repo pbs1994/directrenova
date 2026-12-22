@@ -11,18 +11,18 @@
         <span class="g-count">18 avis Google</span>
       </a>
       <h1 id="hero-title">Votre intérieur rénové de A à Z en Seine-et-Marne, Essonne et Val-de-Marne</h1>
-      <p class="lead">Salle de bains à refaire, murs à repeindre, sol à changer ? DirectRenova prend en charge votre rénovation intérieure du début à la fin, avec un seul interlocuteur.</p>
+      <p class="lead">Un seul interlocuteur, du devis aux finitions.</p>
       <div class="hero-links">
         <a class="btn btn-red" href="#services">Nos services</a>
         <a class="btn btn-red" href="#realisations">Nos réalisations</a>
-        <a class="btn btn-red" href="#etapes">Comment ça marche ?</a>
+        <a class="btn btn-red" href="#avant-apres">Avant / après</a>
       </div>
     </div>
 
     <form class="quick" action="/contact.php" method="post" novalidate>
       <div class="quick-form">
         <h2>Devis gratuit</h2>
-        <p>Laissez vos coordonnées : nous vous rappelons pour fixer une visite.</p>
+        <p>Nous vous rappelons pour fixer une visite.</p>
         <input type="hidden" name="profil" value="particulier">
         <div class="quick-field">
           <label for="qk-nom">Nom</label>
@@ -75,7 +75,7 @@
     <div class="intro-text">
       <span class="bar" aria-hidden="true"></span>
       <h2 id="intro-title">On s'occupe de tout ce qui touche à la rénovation d'intérieur</h2>
-      <p>DirectRenova accompagne particuliers et professionnels sur tous leurs projets de rénovation intérieure. Peinture et enduit, plâtrerie et isolation, pose de parquet et de carrelage, rénovation de salles de bains et de cuisines, création de chambres ou de bureaux : nos artisans expérimentés prennent en charge l'ensemble de votre chantier, de la préparation aux finitions.</p>
+      <p>Peinture, plâtrerie, sols, salles de bains, cuisines, chambres : nos artisans gèrent tout votre chantier, de la préparation aux finitions.</p>
       <p class="sign"><strong>Gaspar Pastor Calderon</strong>, fondateur de DirectRenova</p>
       <div class="hero-actions">
         <a class="btn btn-red" href="#devis">Demander un devis gratuit</a>
@@ -89,7 +89,6 @@
   <div class="wrap">
     <div class="head">
       <h2 id="services-title">Nos services</h2>
-      <p>Chaque prestation peut être réalisée seule ou dans le cadre d'une rénovation complète.</p>
     </div>
     {% include "_cards.html" %}
   </div>
@@ -97,7 +96,7 @@
 
 <section class="section" id="avant-apres" aria-labelledby="ba-title">
   <div class="wrap">
-    <div class="head"><h2 id="ba-title">Avant / après</h2><p>Les mêmes pièces, avant le chantier et à la livraison.</p></div>
+    <div class="head"><h2 id="ba-title">Avant / après</h2><p>Faites glisser pour comparer.</p></div>
   </div>
   <div class="wrap">
     <div class="ba-grid ba-grid-3">
@@ -107,38 +106,7 @@
   </div>
 </section>
 
-<section class="why-band" aria-labelledby="why-title">
-  <div class="wrap">
-    <h2 id="why-title">Pourquoi choisir DirectRenova ?</h2>
-    <ul class="why">
-      {% for p in promises %}<li><span class="why-ico">{{ icon(p.i) }}</span><h3>{{ p.t }}</h3><p>{{ p.d }}</p></li>{% endfor %}
-    </ul>
-  </div>
-</section>
 
-<section class="section" id="etapes" aria-labelledby="process-title">
-  <div class="wrap">
-    <div class="head"><h2 id="process-title">Comment ça se passe ?</h2></div>
-    <div class="process">
-      <ol class="steps">
-        {% set step_icons = ["chat", "doc", "tools", "house"] %}
-        {% for st in steps %}<li><span class="step-ico">{{ icon(step_icons[loop.index0]) }}<b>{{ loop.index }}</b></span><div><h3>{{ st.t }}</h3><p>{{ st.d }}</p></div></li>{% endfor %}
-      </ol>
-      <div class="process-video">
-        {% set vid = tiktok.videos[7][0] %}
-        <div class="tt" data-tt="{{ vid }}">
-          <button type="button" class="tt-play" aria-label="Lire la vidéo TikTok de DirectRenova">
-            {{ picture("sdb-douche-italienne", "", sizes="(max-width: 860px) 80vw, 340px") }}
-            <span class="tt-btn">{{ icon("play") }}</span>
-            <span class="tt-cap">Un chantier DirectRenova en vidéo</span>
-          </button>
-        </div>
-        <p class="tt-more"><a class="link" href="https://www.tiktok.com/@{{ tiktok.user }}" target="_blank" rel="noopener">Nos chantiers sur TikTok {{ icon("arrow") }}</a></p>
-        <a class="btn btn-red btn-block" href="#devis">Devis gratuit</a>
-      </div>
-    </div>
-  </div>
-</section>
 
 <section class="section soft" id="realisations" aria-labelledby="real-title">
   <div class="wrap">
@@ -205,7 +173,7 @@
   <div class="wrap">
     <div class="head">
       <h2 id="devis-title">Demandez votre devis gratuit</h2>
-      <p>Décrivez votre projet en quatre étapes. Nous vous rappelons pour fixer une visite et établir un devis détaillé, gratuit et sans engagement.</p>
+      <p>Gratuit et sans engagement. Nous vous rappelons pour fixer la visite.</p>
     </div>
     {% include "_quote_form.html" %}
   </div>

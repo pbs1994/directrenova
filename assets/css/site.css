@@ -1,5 +1,5 @@
 /* DirectRenova — feuille de style (v4)
-   Mélange du site Wix (Poppins, brique, bleu nuit, bandeau « Pourquoi choisir »)
+   Mélange du site Wix (Poppins, brique, bleu nuit)
    et d'une présentation plus photographique : grand visuel d'accueil, devis express,
    titres centrés soulignés, photos d'ambiance pour les services. */
 
@@ -76,10 +76,10 @@ p { margin: 0 0 1em; }
 .link:hover svg { transform: translateX(3px); }
 
 /* Trait d'accent au-dessus des titres de section */
-.bar, .head h2::before, .why-band h2::before, .page-hero h1::before {
+.bar, .head h2::before, .page-hero h1::before {
   content: ""; display: block; width: 56px; height: 3px; border-radius: 2px; background: var(--accent); margin-bottom: 22px;
 }
-.head h2::before, .why-band h2::before { margin-inline: auto; }
+.head h2::before { margin-inline: auto; }
 
 /* ---------- Boutons ---------- */
 
@@ -312,40 +312,6 @@ p { margin: 0 0 1em; }
 @media (max-width: 1000px) { .ba-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ba-grid-3 .ba:nth-child(3) { display: none; } }
 @media (max-width: 760px) { .ba-grid, .ba-grid-3 { grid-template-columns: 1fr; } .ba-grid-3 .ba:nth-child(3) { display: flex; } .ba-slider { aspect-ratio: 4 / 4.4; } }
 
-/* « Pourquoi choisir DirectRenova ? » : le bandeau brique du site Wix */
-.why-band { background: var(--brick); color: rgba(255,255,255,.9); padding: clamp(64px, 8vw, 104px) 0; }
-.why-band h2 { color: #fff; text-align: center; margin-bottom: clamp(40px, 5vw, 60px); }
-.why-band h2::before { background: #fff; }
-.why { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(24px, 3vw, 44px); text-align: center; }
-.why-ico { width: 72px; height: 72px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.55); color: #fff; display: grid; place-items: center; margin: 0 auto 20px; }
-.why-ico svg { width: 30px; height: 30px; }
-.why h3 { color: #fff; margin-bottom: 10px; font-size: 1.12rem; }
-.why p { font-size: .95rem; line-height: 1.7; margin: 0; }
-@media (max-width: 1000px) { .why { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 560px) {
-  .why { grid-template-columns: 1fr; gap: 26px; text-align: left; }
-  .why li { display: grid; grid-template-columns: 52px 1fr; column-gap: 16px; }
-  .why-ico { width: 52px; height: 52px; margin: 0; grid-row: span 2; }
-  .why-ico svg { width: 24px; height: 24px; }
-  .why h3 { margin: 2px 0 6px; }
-}
-
-/* Comment ça se passe : étapes + vidéo */
-.process { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr); gap: clamp(28px, 4vw, 56px); align-items: start; }
-.steps { list-style: none; margin: 0; padding: clamp(24px, 4vw, 48px); background: var(--mist); border-radius: var(--r-lg); display: grid; gap: 0; }
-.steps li { display: grid; grid-template-columns: 76px 1fr; gap: 24px; align-items: start; padding: 22px 0; position: relative; }
-.steps li + li { border-top: 1px solid #d9dcdf; }
-.step-ico { position: relative; width: 72px; height: 72px; border-radius: 50%; border: 1.5px solid #9aa1a8; background: #fff; color: var(--accent); display: grid; place-items: center; }
-.step-ico svg { width: 30px; height: 30px; }
-.step-ico b { position: absolute; top: -4px; right: -6px; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff; font-size: .8rem; font-weight: 600; display: grid; place-items: center; }
-.steps h3 { color: var(--accent-dark); font-size: 1.15rem; margin: 4px 0 6px; }
-.steps p { margin: 0; font-size: .97rem; line-height: 1.7; }
-.steps-row { grid-template-columns: repeat(4, 1fr); gap: 28px; background: none; padding: 0; text-align: center; }
-.steps-row li { grid-template-columns: 1fr; justify-items: center; gap: 18px; padding: 0; }
-.steps-row li + li { border: 0; }
-.steps-row li:not(:last-child)::after { content: ""; position: absolute; top: 36px; left: calc(50% + 52px); right: calc(-50% + 38px); border-top: 1.5px dashed #b9bec4; }
-.soft .steps-row .step-ico { background: #fff; }
-.process-video { display: grid; gap: 16px; justify-items: center; }
 .tt { width: 100%; max-width: 340px; aspect-ratio: 9 / 16; border-radius: var(--r-lg); overflow: hidden; background: #000; box-shadow: var(--shadow-lg); position: relative; }
 .tt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .tt-play { position: absolute; inset: 0; padding: 0; border: 0; background: none; cursor: pointer; color: #fff; }
@@ -356,20 +322,6 @@ p { margin: 0 0 1em; }
 .tt-play:hover .tt-btn { transform: scale(1.08); }
 .tt-cap { position: absolute; left: 18px; right: 18px; bottom: 18px; font-weight: 500; font-size: .95rem; text-align: left; }
 .tt-more { margin: 0; }
-.process-video .btn { max-width: 340px; }
-@media (max-width: 900px) {
-  .process { grid-template-columns: 1fr; }
-  .process-video .tt, .process-video .tt-more { display: none; }
-  .process-video .btn { max-width: none; }
-  .steps-row { grid-template-columns: 1fr 1fr; gap: 40px 24px; }
-  .steps-row li::after { display: none; }
-}
-@media (max-width: 560px) {
-  .steps li { grid-template-columns: 60px 1fr; gap: 16px; }
-  .step-ico { width: 58px; height: 58px; }
-  .step-ico svg { width: 24px; height: 24px; }
-  .steps-row { grid-template-columns: 1fr; }
-}
 
 /* Rail de photos de chantiers */
 .rail-ctrl { display: flex; gap: 10px; }

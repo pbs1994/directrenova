@@ -73,7 +73,7 @@
       <!-- 4. Coordonnées -->
       <fieldset class="qf-panel" hidden>
         <legend>Comment vous joindre ?</legend>
-        <p class="qf-hint">Nous vous rappelons pour fixer la visite. Rien n'est transmis à des tiers.</p>
+        <p class="qf-hint">Nous vous rappelons pour fixer la visite.</p>
         <span class="qf-label" id="profil-label">Vous êtes</span>
         <div class="seg" role="radiogroup" aria-labelledby="profil-label">
           {% for v, l in [("particulier", "Particulier"), ("professionnel", "Professionnel"), ("entreprise", "Entreprise du bâtiment (sous-traitance)")] %}<label class="seg-opt"><input type="radio" name="profil" value="{{ v }}"{% if loop.first %} checked{% endif %}><span>{{ l }}</span></label>{% endfor %}

@@ -10,12 +10,11 @@
       </figure>
       <div class="founder-text">
         <h1>À propos de DirectRenova</h1>
-        <p class="lead">DirectRenova est une entreprise de rénovation intérieure basée à Cesson, en Seine-et-Marne, fondée et dirigée par Gaspar Pastor Calderon.</p>
-        <p>Nous accompagnons particuliers et professionnels dans toute la Seine-et-Marne, l'Essonne et le Val-de-Marne. Le même interlocuteur établit le devis, coordonne les travaux et vous remet le chantier terminé.</p>
+        <p class="lead">Rénovation intérieure à Cesson (77), dans le 77, le 91 et le 94. Fondée par Gaspar Pastor Calderon.</p>
         <ul class="founder-list">
           <li>{{ icon("check") }}Visite sur place et devis détaillé</li>
           <li>{{ icon("check") }}Coordination des corps de métier</li>
-          <li>{{ icon("check") }}Présence sur le chantier jusqu'à la réception</li>
+          <li>{{ icon("check") }}Un seul interlocuteur jusqu'à la fin</li>
         </ul>
         <div class="hero-actions">
           <a class="btn btn-accent" href="/contact/#devis">Demander un devis</a>
@@ -26,14 +25,6 @@
   </div>
 </section>
 
-<section class="why-band" aria-labelledby="why-title">
-  <div class="wrap">
-    <h2 id="why-title">Pourquoi choisir DirectRenova ?</h2>
-    <ul class="why">
-      {% for p in promises %}<li><span class="why-ico">{{ icon(p.i) }}</span><h3>{{ p.t }}</h3><p>{{ p.d }}</p></li>{% endfor %}
-    </ul>
-  </div>
-</section>
 
 {% include "_pro.html" %}
 

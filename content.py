@@ -10,7 +10,7 @@ SERVICES = [
         "name": "Peinture & enduit",
         "short": "Peinture",
         "color": "red",
-        "summary": "Préparation des murs, enduits, application de peinture intérieure pour des finitions nettes et durables.",
+        "summary": "Murs préparés, enduits, peinture intérieure.",
         "h1": "Peinture et enduit intérieurs.",
         "title": "Peinture et enduit intérieurs en Seine-et-Marne | DirectRenova",
         "description": "Peinture intérieure, enduits et lissage des murs et plafonds en Seine-et-Marne (77), Essonne et Val-de-Marne. Préparation soignée, devis gratuit.",
@@ -19,12 +19,12 @@ SERVICES = [
         "cover_alt": "Peinture d'un plafond au rouleau",
         "scope_note": "Pièce par pièce ou logement entier, en site occupé ou vide.",
         "includes": [
-            ("Protection", "Bâchage des sols, du mobilier et des menuiseries avant toute intervention."),
-            ("Préparation des supports", "Rebouchage, traitement des fissures, ponçage et dépoussiérage."),
-            ("Enduits", "Enduit de lissage sur murs et plafonds pour une surface plane, prête à peindre."),
-            ("Mise en peinture", "Sous-couche d'impression puis deux couches de finition, mate, velours ou satinée."),
-            ("Boiseries et escaliers", "Portes, plinthes, encadrements, rampes et marches."),
-            ("Moulures", "Pose et reprise de moulures décoratives, corniches et rosaces."),
+            ("Protection", "Sols, mobilier et menuiseries bâchés."),
+            ("Préparation des supports", "Rebouchage, fissures, ponçage."),
+            ("Enduits", "Lissage des murs et plafonds."),
+            ("Mise en peinture", "Sous-couche et deux couches de finition."),
+            ("Boiseries et escaliers", "Portes, plinthes, rampes, marches."),
+            ("Moulures", "Moulures, corniches et rosaces."),
         ],
         "gallery": [
             ("peinture-plafond", "Peinture d'un plafond au rouleau"),
@@ -41,7 +41,7 @@ SERVICES = [
         "name": "Rénovation de salles de bains",
         "short": "Salle de bains",
         "color": "blue",
-        "summary": "Rénovation complète de votre salle de bains, de la plomberie aux finitions, pour un espace fonctionnel et moderne.",
+        "summary": "Rénovation complète, de la plomberie aux finitions.",
         "h1": "Rénovation de salles de bains.",
         "title": "Rénovation de salle de bains en Seine-et-Marne | DirectRenova",
         "description": "Rénovation complète de salle de bains en Seine-et-Marne (77), Essonne et Val-de-Marne : douche à l'italienne, faïence, plomberie, finitions. Devis gratuit.",
@@ -50,12 +50,12 @@ SERVICES = [
         "cover_alt": "Salle de bains sous combles rénovée avec baignoire et meuble vasque",
         "scope_note": "Salle de bains, salle d'eau ou WC, y compris dans les combles.",
         "includes": [
-            ("Dépose", "Démontage des anciens équipements, faïence et revêtements, évacuation des gravats."),
-            ("Plomberie", "Reprise des alimentations et des évacuations selon le nouvel agencement."),
-            ("Étanchéité", "Protection à l'eau des zones exposées avant la pose du carrelage."),
-            ("Douche ou baignoire", "Douche à l'italienne, receveur extra-plat ou baignoire avec tablier."),
-            ("Faïence et sol", "Carrelage mural et de sol, joints et finitions d'angles."),
-            ("Équipements et finitions", "Meuble vasque, robinetterie, sèche-serviettes, miroir et peinture."),
+            ("Dépose", "Anciens équipements et faïence, gravats évacués."),
+            ("Plomberie", "Arrivées et évacuations reprises."),
+            ("Étanchéité", "Zones exposées protégées avant carrelage."),
+            ("Douche ou baignoire", "Douche à l'italienne, receveur ou baignoire."),
+            ("Faïence et sol", "Carrelage mural et de sol."),
+            ("Équipements et finitions", "Meuble vasque, robinetterie, miroir, peinture."),
         ],
         "gallery": [
             ("sdb-apres", "Salle de bains sous combles avec baignoire et meuble vasque"),
@@ -72,7 +72,7 @@ SERVICES = [
         "name": "Plâtrerie & isolation",
         "short": "Plâtrerie",
         "color": "yellow",
-        "summary": "Travaux de plâtrerie, pose de cloisons et isolation pour améliorer le confort et les performances de votre logement.",
+        "summary": "Cloisons, doublages, faux plafonds et isolation.",
         "h1": "Plâtrerie et isolation intérieure.",
         "title": "Plâtrerie, cloisons et isolation en Seine-et-Marne | DirectRenova",
         "description": "Cloisons en plaques de plâtre, doublage, faux plafonds et isolation intérieure en Seine-et-Marne (77), Essonne et Val-de-Marne. Devis gratuit.",
@@ -81,12 +81,12 @@ SERVICES = [
         "cover_alt": "Ossature métallique d'une cloison en cours de montage",
         "scope_note": "Plaques de plâtre (BA13) sur ossature métallique, avec isolant adapté à chaque paroi.",
         "includes": [
-            ("Cloisons", "Création ou déplacement de cloisons sur ossature métallique, avec bâti de porte."),
-            ("Doublage des murs", "Doublage sur ossature, avec ou sans isolant, pour redresser et isoler les murs."),
-            ("Isolation intérieure", "Isolation thermique et acoustique des murs, cloisons et rampants."),
-            ("Faux plafonds", "Plafonds suspendus, avec réservations pour spots encastrés."),
-            ("Combles", "Habillage des rampants et création de pièces sous toiture."),
-            ("Bandes et joints", "Traitement des joints et enduit pour une surface prête à peindre."),
+            ("Cloisons", "Création ou déplacement, avec bâti de porte."),
+            ("Doublage des murs", "Murs redressés, avec ou sans isolant."),
+            ("Isolation intérieure", "Thermique et acoustique."),
+            ("Faux plafonds", "Plafonds suspendus, prêts pour les spots."),
+            ("Combles", "Rampants habillés, pièces sous toiture."),
+            ("Bandes et joints", "Surface prête à peindre."),
         ],
         "gallery": [
             ("rails-cloison", "Ossature métallique d'une cloison en cours de montage"),
@@ -102,7 +102,7 @@ SERVICES = [
         "name": "Sols : parquet & carrelage",
         "short": "Sols",
         "color": "ink",
-        "summary": "Pose de parquet et de carrelage, avec préparation et réparation des supports avant la pose pour un résultat impeccable.",
+        "summary": "Parquet et carrelage, support préparé avant la pose.",
         "h1": "Pose de parquet et de carrelage.",
         "title": "Pose de parquet et carrelage en Seine-et-Marne | DirectRenova",
         "description": "Pose de parquet, stratifié et carrelage en Seine-et-Marne (77), Essonne et Val-de-Marne, avec préparation et ragréage du support. Devis gratuit.",
@@ -111,12 +111,12 @@ SERVICES = [
         "cover_alt": "Salon avec parquet posé en point de Hongrie",
         "scope_note": "Pièces de vie, chambres, cuisines, salles de bains et escaliers.",
         "includes": [
-            ("Dépose", "Retrait de l'ancien revêtement : moquette, carrelage, lino ou parquet."),
-            ("Préparation du support", "Reprise des défauts et ragréage pour obtenir un support plan."),
-            ("Parquet", "Massif, contrecollé ou stratifié, en pose droite ou en point de Hongrie."),
-            ("Carrelage", "Formats classiques et grand format, pose avec système de mise à niveau."),
-            ("Escaliers", "Habillage des marches et contremarches, nez de marche."),
-            ("Finitions", "Plinthes, barres de seuil et joints."),
+            ("Dépose", "Ancien revêtement retiré."),
+            ("Préparation du support", "Ragréage pour un sol plan."),
+            ("Parquet", "Massif, contrecollé, stratifié, point de Hongrie."),
+            ("Carrelage", "Tous formats, grand format compris."),
+            ("Escaliers", "Marches et contremarches habillées."),
+            ("Finitions", "Plinthes, seuils, joints."),
         ],
         "gallery": [
             ("parquet-chevron", "Parquet en point de Hongrie dans un salon"),
@@ -132,7 +132,7 @@ SERVICES = [
         "name": "Cuisines",
         "short": "Cuisine",
         "color": "red",
-        "summary": "Préparation et rénovation de l'espace avant la pose de votre cuisine, pour un agencement soigné et prêt à vivre.",
+        "summary": "La pièce rénovée avant la pose de votre cuisine.",
         "h1": "Rénovation de cuisine.",
         "title": "Rénovation de cuisine en Seine-et-Marne | DirectRenova",
         "description": "Préparation et rénovation de la cuisine en Seine-et-Marne (77), Essonne et Val-de-Marne : dépose, murs, sols, arrivées d'eau. Devis gratuit.",
@@ -141,12 +141,12 @@ SERVICES = [
         "cover_alt": "Cuisine avec îlot central en fin de chantier",
         "scope_note": "Cuisine fermée, ouverte sur le séjour, ou création d'une cuisine dans une nouvelle pièce.",
         "includes": [
-            ("Dépose", "Démontage de l'ancienne cuisine et évacuation."),
-            ("Ouverture et cloisons", "Ouverture sur le séjour ou création de cloisons selon le nouveau plan."),
-            ("Arrivées et évacuations", "Déplacement des arrivées d'eau et des évacuations à l'emplacement prévu."),
-            ("Murs et plafonds", "Reprise, enduit et peinture adaptés aux pièces humides."),
-            ("Sol", "Carrelage ou parquet, posé avant ou après les meubles selon le projet."),
-            ("Crédence", "Pose de faïence ou de crédence une fois les meubles installés."),
+            ("Dépose", "Ancienne cuisine démontée et évacuée."),
+            ("Ouverture et cloisons", "Ouverture sur le séjour ou nouvelles cloisons."),
+            ("Arrivées et évacuations", "Eau et évacuations déplacées."),
+            ("Murs et plafonds", "Enduit et peinture pour pièce humide."),
+            ("Sol", "Carrelage ou parquet."),
+            ("Crédence", "Faïence ou crédence après les meubles."),
         ],
         "gallery": [
             ("cuisine-ilot", "Cuisine avec îlot central en fin de chantier"),
@@ -159,7 +159,7 @@ SERVICES = [
         "name": "Aménagement : chambres & bureaux",
         "short": "Aménagement",
         "color": "blue",
-        "summary": "Création et aménagement de chambres, de bureaux et de nouveaux espaces, pensés selon vos besoins.",
+        "summary": "Chambres, bureaux et combles aménagés.",
         "h1": "Création de chambres et de bureaux.",
         "title": "Aménagement de chambres et bureaux en Seine-et-Marne | DirectRenova",
         "description": "Création de chambres, bureaux et aménagement de combles en Seine-et-Marne (77), Essonne et Val-de-Marne. Cloisons, sols, finitions. Devis gratuit.",
@@ -168,11 +168,11 @@ SERVICES = [
         "cover_alt": "Chambre terminée avec parquet et murs clairs",
         "scope_note": "Logements et locaux professionnels.",
         "includes": [
-            ("Redistribution", "Création ou suppression de cloisons pour diviser ou réunir des pièces."),
-            ("Combles", "Aménagement de combles : isolation, rampants, cloisons et sol."),
-            ("Verrières et portes", "Cloisonnement vitré pour garder la lumière, pose de portes et bâtis."),
-            ("Bureaux", "Bureau à domicile ou aménagement de local professionnel."),
-            ("Finitions complètes", "Enduit, peinture, sol et plinthes : la pièce est livrée prête à meubler."),
+            ("Redistribution", "Diviser ou réunir des pièces."),
+            ("Combles", "Isolation, rampants, cloisons, sol."),
+            ("Verrières et portes", "Cloisons vitrées, portes et bâtis."),
+            ("Bureaux", "À domicile ou local professionnel."),
+            ("Finitions complètes", "Pièce livrée prête à meubler."),
         ],
         "gallery": [
             ("chambre", "Chambre terminée avec parquet et murs clairs"),
@@ -239,26 +239,11 @@ AVANT_APRES = [
 ]
 AVANT_APRES = [{"n": n, "t": t, "d": d, "svc": svc} for n, t, d, svc in AVANT_APRES]
 
-STEPS = [
-    {"t": "Premier contact", "d": "Vous nous expliquez votre projet par téléphone ou via le formulaire. On échange sur vos besoins, vos envies et votre budget."},
-    {"t": "Visite et devis gratuit", "d": "Nous nous déplaçons pour évaluer le chantier, puis nous vous remettons un devis détaillé et gratuit, sans engagement."},
-    {"t": "Réalisation des travaux", "d": "Une fois le devis validé, nos artisans prennent en charge l'ensemble du chantier, dans le respect des délais convenus et avec un suivi régulier."},
-    {"t": "Livraison", "d": "Nous vous remettons un chantier propre et terminé, et nous vérifions ensemble que tout est conforme à vos attentes."},
-]
-
-# « Pourquoi choisir DirectRenova ? » (icône, titre, texte)
-PROMISES = [
-    {"i": "user", "t": "Un seul interlocuteur", "d": "Du devis aux finitions, vous avez un seul contact qui coordonne l'ensemble de votre chantier. Plus besoin de jongler avec plusieurs entreprises."},
-    {"i": "tools", "t": "Des artisans expérimentés", "d": "Nos équipes maîtrisent tous les métiers de la rénovation intérieure et apportent le même soin à chaque détail, du gros œuvre aux finitions."},
-    {"i": "clock", "t": "Délais respectés, chantier propre", "d": "Nous nous engageons sur des délais clairs et vous rendons un chantier propre et net. Votre projet avance sereinement, sans mauvaise surprise."},
-    {"i": "doc", "t": "Devis gratuit et transparent", "d": "Nous étudions votre projet et vous remettons un devis détaillé et gratuit, sans engagement. Vous savez exactement à quoi vous attendre."},
-]
-
 # Entreprises du bâtiment : sous-traitance
 PRO = {
-    "title": "Entreprises du bâtiment : nous intervenons aussi en sous-traitance.",
-    "text": "Entreprises générales, maîtres d'œuvre, agences : DirectRenova renforce vos équipes sur vos chantiers en Seine-et-Marne, Essonne et Val-de-Marne.",
-    "points": ["Peinture, enduits et plâtrerie", "Isolation, cloisons et faux plafonds", "Carrelage, parquet et salles de bains", "Travail soigné, délais tenus, chantier propre"],
+    "title": "Entreprises du bâtiment : nous travaillons aussi en sous-traitance.",
+    "text": "Entreprises générales, maîtres d'œuvre, agences : nous renforçons vos équipes dans le 77, le 91 et le 94.",
+    "points": ["Peinture, enduits, plâtrerie", "Isolation, cloisons, faux plafonds", "Carrelage, parquet, salles de bains"],
 }
 
 REVIEWS = [
@@ -290,20 +275,11 @@ CAROUSEL = [
 CAROUSEL = [{"img": a, "alt": b, "label": c, "slug": d} for a, b, c, d in CAROUSEL]
 
 FAQ = [
-    ("Le devis est-il payant ?",
-     "Non. La visite sur place et le devis détaillé sont gratuits et sans engagement."),
-    ("Faut-il plusieurs entreprises pour une rénovation complète ?",
-     "Non. Peinture, plâtrerie, isolation, sols, salles de bains et préparation des cuisines sont pris en charge par la même entreprise, avec un seul interlocuteur qui coordonne l'ensemble."),
-    ("Comment se déroule la visite ?",
-     "Nous nous déplaçons chez vous pour évaluer l'état des supports, prendre les mesures et comprendre vos attentes. Le devis détaillé suit la visite."),
-    ("Dans quels secteurs intervenez-vous ?",
-     "Dans toute la Seine-et-Marne (77), l'Essonne (91) et le Val-de-Marne (94). Nous sommes basés à Cesson."),
-    ("Travaillez-vous pour les entreprises ?",
-     "Oui. Nous intervenons pour les particuliers, les professionnels et en sous-traitance pour les entreprises du bâtiment de la région."),
-    ("Comment le chantier est-il tenu ?",
-     "Les sols et le mobilier sont protégés pendant les travaux. Le chantier est rendu propre à la livraison."),
-    ("Puis-je envoyer des photos de mon projet ?",
-     "Oui. Le formulaire de devis permet de joindre jusqu'à 6 photos. Elles nous aident à préparer la visite."),
+    ("Le devis est-il payant ?", "Non, visite et devis sont gratuits et sans engagement."),
+    ("Faut-il plusieurs entreprises ?", "Non. Nous gérons tous les travaux, avec un seul interlocuteur."),
+    ("Où intervenez-vous ?", "Dans tout le 77, le 91 et le 94. Nous sommes basés à Cesson."),
+    ("Travaillez-vous pour les entreprises ?", "Oui, aussi en sous-traitance pour les entreprises du bâtiment."),
+    ("Puis-je envoyer des photos ?", "Oui, jusqu'à 6 photos via le formulaire de devis."),
 ]
 
 # Exemples de communes (autocomplétion du formulaire) : nom, code postal, latitude, longitude

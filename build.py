@@ -140,7 +140,7 @@ def main():
     common = {
         "site": SITE, "services": C.SERVICES, "communes": COMMUNES, "depts": C.DEPTS,
         "communes_json": Markup(json.dumps(communes_js, ensure_ascii=False)),
-        "zone_map": zone_map(), "faq": C.FAQ, "promises": C.PROMISES, "steps": C.STEPS, "pro": C.PRO, "tiktok": C.TIKTOK, "avant_apres": C.AVANT_APRES, "engagements": C.ENGAGEMENTS,
+        "zone_map": zone_map(), "faq": C.FAQ, "pro": C.PRO, "tiktok": C.TIKTOK, "avant_apres": C.AVANT_APRES, "engagements": C.ENGAGEMENTS,
         "complete_icon": C.ICONS["complete"],
     }
     pages = []

@@ -5,12 +5,12 @@
   <div class="wrap">
     {% include "_crumbs.html" %}
     <h1>Nos réalisations</h1>
-    <p class="lead">Photos prises sur nos chantiers en Seine-et-Marne, Essonne et Val-de-Marne, pendant et après les travaux.</p>
+    <p class="lead">Photos de nos chantiers dans le 77, le 91 et le 94.</p>
   </div>
 </section>
 <section class="section soft" id="avant-apres" aria-labelledby="ba-title">
   <div class="wrap">
-    <div class="head"><h2 id="ba-title">Avant / après</h2><p>Les mêmes pièces, avant le chantier et à la livraison.</p></div>
+    <div class="head"><h2 id="ba-title">Avant / après</h2><p>Faites glisser pour comparer.</p></div>
     <div class="ba-grid">
       {% for p in avant_apres %}{{ ba_card(p) }}{% endfor %}
     </div>
@@ -18,7 +18,7 @@
 </section>
 <section class="section" aria-labelledby="gal-title">
   <div class="wrap">
-    <div class="head"><h2 id="gal-title">Photos de chantier</h2><p>Pendant et après les travaux, classées par métier.</p></div>
+    <div class="head"><h2 id="gal-title">Photos de chantier</h2></div>
     <div class="filters" role="group" aria-label="Filtrer par métier">
       <button type="button" class="chip" data-filter="all" aria-pressed="true">Tout <span class="count">{{ gallery|length }}</span></button>
       {% for s in services %}<button type="button" class="chip" data-filter="{{ s.slug }}" aria-pressed="false"><span class="swatch sw-{{ s.color }}"></span>{{ s.short }} <span class="count">{{ gallery|selectattr("cats", "contains", s.slug)|list|length }}</span></button>

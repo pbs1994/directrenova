@@ -6,20 +6,11 @@
   <div class="wrap">
     {% include "_crumbs.html" %}
     <h1 id="svc-title">Nos services</h1>
-    <p class="lead">Nous pouvons transformer vos projets en réalité. Chaque prestation peut être réalisée seule ou dans le cadre d'une rénovation complète, avec un seul interlocuteur.</p>
+    <p class="lead">Seule ou dans une rénovation complète, avec un seul interlocuteur.</p>
   </div>
 </section>
 <section class="section soft">
   <div class="wrap">{% include "_cards.html" %}</div>
-</section>
-<section class="section" aria-labelledby="process-title">
-  <div class="wrap">
-    <div class="head"><h2 id="process-title">Comment ça se passe ?</h2></div>
-    <ol class="steps steps-row">
-      {% set step_icons = ["chat", "doc", "tools", "house"] %}
-      {% for st in steps %}<li><span class="step-ico">{{ icon(step_icons[loop.index0]) }}<b>{{ loop.index }}</b></span><div><h3>{{ st.t }}</h3><p>{{ st.d }}</p></div></li>{% endfor %}
-    </ol>
-  </div>
 </section>
 {% include "_pro.html" %}
 {% include "_cta.html" %}
