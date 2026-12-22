@@ -134,7 +134,8 @@ p { margin: 0 0 1em; }
 .header-row { display: flex; align-items: center; gap: 28px; height: 84px; }
 
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; flex: none; }
-.brand img { width: 36px; height: auto; }
+.brand img { height: 62px; width: auto; display: block; }
+@media (max-width: 600px) { .brand img { height: 46px; } }
 .wordmark { font-weight: 600; font-size: 1.28rem; letter-spacing: -.02em; color: var(--navy); line-height: 1; }
 .wordmark .r { color: var(--logo-red); }
 .wordmark .b { color: var(--logo-blue); }
@@ -791,10 +792,8 @@ input[type="range"].surface { width: 100%; height: 36px; margin: 4px 0 0; -webki
 .site-footer { border-top: 1px solid rgba(255,255,255,.08); }
 .site-footer { background: var(--navy); color: #a9b4c0; padding: clamp(56px, 7vw, 88px) 0 32px; font-size: .93rem; }
 .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr .8fr 1fr; gap: 40px; padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,.1); }
-.site-footer .footer-logo { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; margin-bottom: 18px; }
-.footer-logo .mark { width: 46px; height: 46px; border-radius: 10px; background: #fff; display: grid; place-items: center; }
-.footer-logo .mark img { width: 26px; }
-.footer-logo .wordmark { color: #fff; }
+.site-footer .footer-logo { display: inline-block; background: #fff; border-radius: 10px; padding: 8px 12px; margin-bottom: 18px; }
+.footer-logo img { display: block; height: 64px; width: auto; }
 .site-footer h2 { font-size: .95rem; color: #fff; margin-bottom: 16px; letter-spacing: 0; }
 .site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
 .site-footer a { text-decoration: none; display: inline-block; padding: 9px 0; transition: color .2s; }
