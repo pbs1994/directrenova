@@ -618,6 +618,18 @@
     recap();
   }
 
+  /* Vidéo du héros : version portrait sur mobile ; rien n'est chargé si l'animation est réduite ou en mode économie de données */
+  var hv = $(".hero-video");
+  if (hv) {
+    var mob = matchMedia("(max-width: 760px)").matches;
+    var saveData = navigator.connection && navigator.connection.saveData;
+    if (!reduce && !saveData) {
+      hv.src = hv.getAttribute(mob ? "data-src-m" : "data-src");
+      var p = hv.play(); if (p && p.catch) p.catch(function () {});
+      document.addEventListener("visibilitychange", function () { if (document.hidden) hv.pause(); else hv.play().catch(function () {}); });
+    }
+  }
+
   /* Vidéos TikTok : le lecteur n'est chargé qu'au clic (rien de TikTok avant), une vidéo à la fois */
   var ttBoxes = $$(".tt");
   function ttStop(box) {

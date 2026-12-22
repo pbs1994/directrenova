@@ -2,23 +2,19 @@
 {% from "_macros.html" import icon, picture, svc_icon, ba_card %}
 {% block main %}
 <section class="hero" aria-labelledby="hero-title">
-  <div class="hero-bg">{{ picture("st-salon", "", sizes="100vw", loading="eager", extra='fetchpriority="high"') }}</div>
+  <div class="hero-bg">
+    <video class="hero-video" muted loop playsinline preload="none" data-src="/assets/video/hero-1600.mp4" data-src-m="/assets/video/hero-m.mp4" aria-hidden="true"></video>
+  </div>
   <div class="wrap hero-grid">
     <div class="hero-text">
-      <a class="g-badge" href="{{ site.google }}" target="_blank" rel="noopener">
-        <span class="g-score">4,9<small>/5</small></span>
-        <span class="stars" aria-hidden="true">{% for _ in range(5) %}{{ icon("star") }}{% endfor %}</span>
-        <span class="g-count">18 avis Google</span>
-      </a>
       <h1 id="hero-title">Votre intérieur rénové de A à Z en Seine-et-Marne, Essonne et Val-de-Marne</h1>
       <p class="lead">Un seul interlocuteur, du devis aux finitions.</p>
       <div class="hero-links">
         <a class="btn btn-red" href="#devis">Demander un devis gratuit</a>
-        <a class="btn btn-white" href="tel:+33760179824">{{ icon("phone") }} 07 60 17 98 24</a>
-        <a class="btn btn-glass" href="#realisations">Nos réalisations</a>
+        <a class="btn btn-glass" href="tel:+33760179824">{{ icon("phone") }} 07 60 17 98 24</a>
       </div>
+      <a class="hero-rating" href="{{ site.google }}" target="_blank" rel="noopener"><span class="stars" aria-hidden="true">{% for _ in range(5) %}{{ icon("star") }}{% endfor %}</span>4,9/5 sur 18 avis Google</a>
     </div>
-
   </div>
 </section>
 
