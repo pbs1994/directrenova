@@ -640,37 +640,6 @@
     });
   });
 
-  /* Devis express (accueil) : envoi direct, une demande n'est jamais bloquée côté client hors nom/téléphone */
-  var quick = $(".quick");
-  if (quick) {
-    var qErr = $(".quick-error", quick), qBtn = $("button[type=submit]", quick);
-    quick.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var nom = $("[name=nom]", quick), tel = $("[name=telephone]", quick);
-      [nom, tel].forEach(function (el) { el.removeAttribute("aria-invalid"); });
-      var miss = [nom, tel].filter(function (el) { return !el.value.trim(); });
-      if (miss.length) {
-        miss.forEach(function (el) { el.setAttribute("aria-invalid", "true"); });
-        qErr.textContent = "Indiquez votre nom et votre téléphone pour être rappelé.";
-        miss[0].focus();
-        return;
-      }
-      qErr.textContent = "";
-      qBtn.disabled = true; qBtn.textContent = "Envoi en cours…";
-      fetch(quick.action, { method: "POST", body: new FormData(quick), headers: { Accept: "application/json" } })
-        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
-        .then(function (res) {
-          if (!res.ok || !res.j.ok) throw new Error(res.j && res.j.error);
-          $(".quick-form", quick).hidden = true;
-          var done = $(".quick-done", quick); done.hidden = false; done.focus();
-        })
-        .catch(function (err) {
-          qErr.textContent = (err && err.message) ? err.message : "L'envoi n'a pas abouti. Réessayez ou appelez le 07 60 17 98 24.";
-          qBtn.disabled = false; qBtn.textContent = "Recevoir mon devis gratuit";
-        });
-    });
-  }
-
   /* Avant / après : glisser (souris ou doigt) ; le champ range reste pour le clavier */
   $$(".ba-slider").forEach(function (sl) {
     var r = $(".ba-range", sl), down = false;

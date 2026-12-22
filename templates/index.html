@@ -13,54 +13,12 @@
       <h1 id="hero-title">Votre intérieur rénové de A à Z en Seine-et-Marne, Essonne et Val-de-Marne</h1>
       <p class="lead">Un seul interlocuteur, du devis aux finitions.</p>
       <div class="hero-links">
-        <a class="btn btn-red" href="#services">Nos services</a>
-        <a class="btn btn-red" href="#realisations">Nos réalisations</a>
-        <a class="btn btn-red" href="#avant-apres">Avant / après</a>
+        <a class="btn btn-red" href="#devis">Demander un devis gratuit</a>
+        <a class="btn btn-white" href="tel:+33760179824">{{ icon("phone") }} 07 60 17 98 24</a>
+        <a class="btn btn-glass" href="#realisations">Nos réalisations</a>
       </div>
     </div>
 
-    <form class="quick" action="/contact.php" method="post" novalidate>
-      <div class="quick-form">
-        <h2>Devis gratuit</h2>
-        <p>Nous vous rappelons pour fixer une visite.</p>
-        <input type="hidden" name="profil" value="particulier">
-        <div class="quick-field">
-          <label for="qk-nom">Nom</label>
-          <input id="qk-nom" name="nom" autocomplete="name" required placeholder="Votre nom">
-        </div>
-        <div class="quick-row">
-          <div class="quick-field">
-            <label for="qk-tel">Téléphone</label>
-            <input id="qk-tel" name="telephone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="06 12 34 56 78">
-          </div>
-          <div class="quick-field">
-            <label for="qk-cp">Code postal</label>
-            <input id="qk-cp" name="code_postal" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="77240">
-          </div>
-        </div>
-        <div class="quick-field">
-          <label for="qk-travaux">Travaux</label>
-          <select id="qk-travaux" name="travaux[]">
-            <option value="">Choisir…</option>
-            {% for s in services %}<option value="{{ s.short }}">{{ s.name }}</option>{% endfor %}
-            <option value="Rénovation complète">Rénovation complète</option>
-          </select>
-        </div>
-        <div class="quick-field">
-          <label for="qk-msg">Votre projet</label>
-          <textarea id="qk-msg" name="message" rows="3" placeholder="Pièces, surface, délai souhaité…"></textarea>
-        </div>
-        <div class="hp" aria-hidden="true"><label for="qk-site">Ne pas remplir</label><input id="qk-site" name="site_web" tabindex="-1" autocomplete="off"></div>
-        <p class="quick-error" role="alert"></p>
-        <button class="btn btn-red btn-block" type="submit">Recevoir mon devis gratuit</button>
-        <p class="quick-note">Ou appelez le <a href="tel:+33760179824">07 60 17 98 24</a></p>
-      </div>
-      <div class="quick-done" hidden tabindex="-1">
-        <span class="qf-done-mark">{{ icon("check") }}</span>
-        <h2>Demande envoyée</h2>
-        <p>Merci. Nous vous rappelons rapidement pour convenir d'une visite.</p>
-      </div>
-    </form>
   </div>
 </section>
 
