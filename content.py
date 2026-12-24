@@ -294,7 +294,7 @@ DEPTS = [
         ("Combs-la-Ville", "77380", 48.664, 2.564), ("Bois-le-Roi", "77590", 48.475, 2.695),
         ("Barbizon", "77630", 48.445, 2.603), ("Fontainebleau", "77300", 48.405, 2.701),
         ("Avon", "77210", 48.408, 2.725), ("Saint-Fargeau-Ponthierry", "77310", 48.533, 2.543),
-        ("Moret-sur-Loing", "77250", 48.372, 2.817), ("Pontault-Combault", "77340", 48.801, 2.607),
+        ("Pontault-Combault", "77340", 48.801, 2.607),
         ("Ozoir-la-Ferrière", "77330", 48.763, 2.668), ("Roissy-en-Brie", "77680", 48.791, 2.651),
         ("Tournan-en-Brie", "77220", 48.740, 2.768), ("Ferrières-en-Brie", "77164", 48.823, 2.710),
         ("Bussy-Saint-Georges", "77600", 48.841, 2.701), ("Serris", "77700", 48.857, 2.786)]},

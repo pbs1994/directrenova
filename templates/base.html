@@ -109,7 +109,8 @@
   </div>
 </footer>
 
-<div class="mobile-bar">
+<div class="mobile-bar{% if page.path != "/" %} has-home{% endif %}">
+  {% if page.path != "/" %}<a class="btn btn-line mb-home" href="/" aria-label="Retour à l'accueil">{{ icon("house") }}<span>Accueil</span></a>{% endif %}
   <a class="btn btn-line" href="tel:+33760179824">{{ icon("phone") }} Appeler</a>
   <a class="btn btn-red" href="/contact/#devis">Devis gratuit</a>
 </div>
