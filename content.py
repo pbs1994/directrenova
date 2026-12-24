@@ -277,14 +277,16 @@ CAROUSEL = [{"img": a, "alt": b, "label": c, "slug": d} for a, b, c, d in CAROUS
 FAQ = [
     ("Le devis est-il payant ?", "Non, visite et devis sont gratuits et sans engagement."),
     ("Faut-il plusieurs entreprises ?", "Non. Nous gérons tous les travaux, avec un seul interlocuteur."),
-    ("Où intervenez-vous ?", "Dans le 77 jusqu'à Serris, Bussy-Saint-Georges et Ferrières-en-Brie, et dans les communes proches du 91 et du 94. Nous sommes basés à Cesson."),
+    ("Où intervenez-vous ?", "Dans un rayon d'environ 55 km autour de Cesson : tout le 91, tout le 94 et une grande partie du 77."),
     ("Travaillez-vous pour les entreprises ?", "Oui, aussi en sous-traitance pour les entreprises du bâtiment."),
     ("Puis-je envoyer des photos ?", "Oui, jusqu'à 6 photos via le formulaire de devis."),
 ]
 
+ZONE_KM = 55  # rayon de la zone (point du 91 le plus éloigné de Cesson)
+
 # Exemples de communes (autocomplétion du formulaire) : nom, code postal, latitude, longitude
 DEPTS = [
-    {"code": "77", "name": "Seine-et-Marne", "note": "Jusqu'à Serris et Bussy-Saint-Georges", "communes": [
+    {"code": "77", "name": "Seine-et-Marne", "note": "Jusqu'à 55 km de Cesson", "communes": [
         ("Cesson", "77240", 48.563, 2.603), ("Vert-Saint-Denis", "77240", 48.566, 2.622),
         ("Savigny-le-Temple", "77176", 48.574, 2.583), ("Nandy", "77176", 48.583, 2.563),
         ("Melun", "77000", 48.540, 2.660), ("Vaux-le-Pénil", "77000", 48.528, 2.683),
@@ -297,19 +299,29 @@ DEPTS = [
         ("Pontault-Combault", "77340", 48.801, 2.607),
         ("Ozoir-la-Ferrière", "77330", 48.763, 2.668), ("Roissy-en-Brie", "77680", 48.791, 2.651),
         ("Tournan-en-Brie", "77220", 48.740, 2.768), ("Ferrières-en-Brie", "77164", 48.823, 2.710),
-        ("Bussy-Saint-Georges", "77600", 48.841, 2.701), ("Serris", "77700", 48.857, 2.786)]},
-    {"code": "91", "name": "Essonne", "note": "Évry, Corbeil, Yerres et alentours", "communes": [
+        ("Bussy-Saint-Georges", "77600", 48.841, 2.701), ("Serris", "77700", 48.857, 2.786),
+        ("Meaux", "77100", 48.960, 2.879), ("Chelles", "77500", 48.881, 2.594),
+        ("Coulommiers", "77120", 48.814, 3.084), ("Provins", "77160", 48.560, 3.299),
+        ("Nemours", "77140", 48.267, 2.697), ("Montereau-Fault-Yonne", "77130", 48.385, 2.951),
+        ("Moret-sur-Loing", "77250", 48.372, 2.817)]},
+    {"code": "91", "name": "Essonne", "note": "Tout le département", "communes": [
         ("Saint-Pierre-du-Perray", "91280", 48.612, 2.507), ("Corbeil-Essonnes", "91100", 48.607, 2.483),
         ("Évry-Courcouronnes", "91000", 48.629, 2.440), ("Mennecy", "91540", 48.566, 2.437),
         ("Étiolles", "91450", 48.633, 2.480), ("Soisy-sur-Seine", "91450", 48.648, 2.453),
         ("Yerres", "91330", 48.718, 2.493), ("Brunoy", "91800", 48.697, 2.504),
-        ("Draveil", "91210", 48.685, 2.414), ("Le Coudray-Montceaux", "91830", 48.564, 2.500)]},
-    {"code": "94", "name": "Val-de-Marne", "note": "Créteil, Sucy, Boissy et alentours", "communes": [
+        ("Draveil", "91210", 48.685, 2.414), ("Le Coudray-Montceaux", "91830", 48.564, 2.500),
+        ("Massy", "91300", 48.730, 2.276), ("Palaiseau", "91120", 48.715, 2.246),
+        ("Arpajon", "91290", 48.590, 2.247), ("Étampes", "91150", 48.435, 2.162),
+        ("Dourdan", "91410", 48.529, 2.011), ("Milly-la-Forêt", "91490", 48.404, 2.470)]},
+    {"code": "94", "name": "Val-de-Marne", "note": "Tout le département", "communes": [
         ("Villeneuve-Saint-Georges", "94190", 48.732, 2.449), ("Limeil-Brévannes", "94450", 48.745, 2.488),
         ("Boissy-Saint-Léger", "94470", 48.751, 2.511), ("Sucy-en-Brie", "94370", 48.770, 2.522),
         ("Mandres-les-Roses", "94520", 48.706, 2.545), ("Santeny", "94440", 48.727, 2.573),
         ("Marolles-en-Brie", "94440", 48.739, 2.549), ("La Queue-en-Brie", "94510", 48.789, 2.578),
-        ("Ormesson-sur-Marne", "94490", 48.786, 2.540), ("Créteil", "94000", 48.790, 2.455)]},
+        ("Ormesson-sur-Marne", "94490", 48.786, 2.540), ("Créteil", "94000", 48.790, 2.455),
+        ("Vitry-sur-Seine", "94400", 48.787, 2.392), ("Saint-Maur-des-Fossés", "94100", 48.799, 2.494),
+        ("Champigny-sur-Marne", "94500", 48.817, 2.516), ("Vincennes", "94300", 48.847, 2.439),
+        ("Ivry-sur-Seine", "94200", 48.813, 2.385), ("Orly", "94310", 48.744, 2.393)]},
 ]
 ABOUT_VALUES = [
     ("Protéger", "Sols, mobilier et menuiseries sont protégés avant le premier coup de ponceuse."),

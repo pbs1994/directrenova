@@ -7,6 +7,7 @@ Le dossier public/ est à déposer tel quel dans le dossier www/ de l'hébergeme
 """
 import json
 import math
+import re
 import shutil
 import time
 from pathlib import Path
@@ -33,60 +34,33 @@ COMMUNES = [
 ]
 
 
+ZONE_KM = C.ZONE_KM
+
+
 def zone_map():
-    """Carte : départements 77/91/94 en fond, zone réelle d'intervention autour de Cesson mise en avant."""
+    """Carte : cercle centré sur Cesson, de rayon égal au point du 91 le plus éloigné ; rempli sur 77, 91 et 94."""
     import math
     d = json.loads((ROOT / "data" / "idf.json").read_text())
     served = {"77": "Seine-et-Marne", "91": "Essonne", "94": "Val-de-Marne"}
-    # Projection calée sur deux points connus de la carte (Cesson et Paris)
     (cx, cy), (px, py) = d["cesson"], d["paris"]
     c_lat, c_lon, p_lat, p_lon = 48.563, 2.603, 48.8566, 2.3522
     kx, ky = (cx - px) / (c_lon - p_lon), (cy - py) / (c_lat - p_lat)
     proj = lambda lat, lon: (cx + (lon - c_lon) * kx, cy + (lat - c_lat) * ky)
-    pts = [proj(lat, lon) for dep in C.DEPTS for (_, _, lat, lon) in dep["communes"]]
-    # Enveloppe convexe des communes, élargie puis lissée
-    pts = sorted(set(pts))
-    def cross(o, a, b): return (a[0]-o[0])*(b[1]-o[1]) - (a[1]-o[1])*(b[0]-o[0])
-    lo, up = [], []
-    for q in pts:
-        while len(lo) >= 2 and cross(lo[-2], lo[-1], q) <= 0: lo.pop()
-        lo.append(q)
-    for q in reversed(pts):
-        while len(up) >= 2 and cross(up[-2], up[-1], q) <= 0: up.pop()
-        up.append(q)
-    hull = lo[:-1] + up[:-1]
-    # Contour arrondi : enveloppe décalée de `pad` avec arcs aux sommets (somme de Minkowski avec un disque)
-    pad = 34
-    mx = sum(x for x, _ in hull) / len(hull); my = sum(y for _, y in hull) / len(hull)
-    def normal(a, b):
-        dx, dy = b[0] - a[0], b[1] - a[1]; n = math.hypot(dx, dy) or 1
-        nx, ny = dy / n, -dx / n
-        mxp, myp = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
-        if (mxp + nx - mx) ** 2 + (myp + ny - my) ** 2 < (mxp - mx) ** 2 + (myp - my) ** 2: nx, ny = -nx, -ny
-        return math.atan2(ny, nx)
-    n = len(hull); ring = []
-    for i in range(n):
-        a1 = normal(hull[i - 1], hull[i]); a2 = normal(hull[i], hull[(i + 1) % n])
-        da = (a2 - a1 + math.pi) % (2 * math.pi) - math.pi
-        steps = max(2, int(abs(da) / 0.15))
-        for k in range(steps + 1):
-            a = a1 + da * k / steps
-            ring.append((hull[i][0] + pad * math.cos(a), hull[i][1] + pad * math.sin(a)))
-    path = [f"M{ring[0][0]:.1f},{ring[0][1]:.1f}"] + [f"L{x:.1f},{y:.1f}" for x, y in ring[1:]]
-    zone = "".join(path) + "Z"
-    x0, y0, w, h = 290, 190, 520, 520
-    out = [f'<svg class="idf" viewBox="{x0} {y0} {w} {h}" role="img" '
-           'aria-label="Carte : nous intervenons autour de Cesson, de Serris et Bussy-Saint-Georges au nord jusqu\'à Fontainebleau au sud, et dans les communes proches de l\'Essonne et du Val-de-Marne">']
+    nums = list(map(float, re.findall(r"-?\d+(?:\.\d+)?", d["paths"]["91"])))
+    r = max(math.hypot(x - cx, y - cy) for x, y in zip(nums[0::2], nums[1::2])) + 4
+    x0, y0, w, h = cx - r - 20, cy - r - 20, 2 * r + 40, 2 * r + 40
+    out = [f'<svg class="idf" viewBox="{x0:.0f} {y0:.0f} {w:.0f} {h:.0f}" role="img" '
+           f'aria-label="Carte : nous intervenons dans un rayon d\'environ {ZONE_KM} km autour de Cesson : tout l\'Essonne, tout le Val-de-Marne et une grande partie de la Seine-et-Marne">',
+           '<defs><clipPath id="served">' + "".join(f'<path d="{d["paths"][c]}"/>' for c in served) + '</clipPath></defs>']
     for code, p in sorted(d["paths"].items(), key=lambda kv: kv[0] in served):
-        cls = f"dep d{code}" + (" on" if code in served else "")
-        out.append(f'<path class="{cls}" d="{p}"/>')
-    out.append(f'<path class="zone" d="{zone}"/>')
-    labels = {"77": (750, 470), "91": (345, 600), "94": (500, 352)}
-    for code, (x, y) in labels.items():
+        out.append(f'<path class="dep d{code}' + (' on' if code in served else '') + f'" d="{p}"/>')
+    out.append(f'<circle class="zone" clip-path="url(#served)" cx="{cx}" cy="{cy}" r="{r:.1f}"/>')
+    out.append(f'<circle class="zone-ring" cx="{cx}" cy="{cy}" r="{r:.1f}"/>')
+    for code, (x, y) in {"77": (720, 330), "91": (330, 470), "94": (512, 362)}.items():
         out.append(f'<text class="dep-num" x="{x}" y="{y}">{code}</text>')
-    towns = [("Serris", 48.857, 2.786, "start"), ("Bussy-St-Georges", 48.841, 2.701, "end"),
-             ("Créteil", 48.790, 2.455, "end"), ("Évry", 48.629, 2.440, "end"),
-             ("Melun", 48.540, 2.660, "start"), ("Fontainebleau", 48.405, 2.701, "start")]
+    towns = [("Meaux", 48.960, 2.879, "start"), ("Provins", 48.560, 3.299, "end"), ("Fontainebleau", 48.405, 2.701, "start"),
+             ("Nemours", 48.267, 2.697, "start"), ("Étampes", 48.435, 2.162, "start"), ("Évry", 48.629, 2.440, "end"),
+             ("Créteil", 48.790, 2.455, "end"), ("Melun", 48.540, 2.660, "start")]
     for name, lat, lon, anchor in towns:
         x, y = proj(lat, lon); dx = 10 if anchor == "start" else -10
         dy = 24 if name == "Melun" else 5
