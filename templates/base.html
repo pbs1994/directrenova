@@ -40,6 +40,7 @@
     <button class="burger" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
     <nav class="nav" id="nav" aria-label="Navigation principale">
       <ul>
+        <li><a href="/"{% if page.path == "/" %} aria-current="page"{% endif %}>Accueil</a></li>
         <li class="has-menu">
           <button class="nav-btn" aria-expanded="false" aria-controls="submenu-services">Services {{ icon("down") }}</button>
           <ul class="submenu" id="submenu-services">

@@ -40,7 +40,7 @@ def zone_map():
     # Cadrage sur la moitié sud-est de la région
     x0, y0, w, h = 205, 66, 812, 748
     out = [f'<svg class="idf" viewBox="{x0} {y0} {w} {h}" role="img" '
-           'aria-label="Carte : nous intervenons dans toute la Seine-et-Marne, l\'Essonne et le Val-de-Marne">']
+           'aria-label="Carte : nous intervenons autour de Cesson, en Seine-et-Marne, Essonne et Val-de-Marne">']
     for code, path in sorted(d["paths"].items(), key=lambda kv: kv[0] in served):
         cls = f"dep d{code}" + (" on" if code in served else "")
         out.append(f'<path class="{cls}" d="{path}"><title>{served.get(code, "")}</title></path>' if code in served

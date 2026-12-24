@@ -277,14 +277,14 @@ CAROUSEL = [{"img": a, "alt": b, "label": c, "slug": d} for a, b, c, d in CAROUS
 FAQ = [
     ("Le devis est-il payant ?", "Non, visite et devis sont gratuits et sans engagement."),
     ("Faut-il plusieurs entreprises ?", "Non. Nous gérons tous les travaux, avec un seul interlocuteur."),
-    ("Où intervenez-vous ?", "Dans tout le 77, le 91 et le 94. Nous sommes basés à Cesson."),
+    ("Où intervenez-vous ?", "Dans le 77 jusqu'à Serris, Bussy-Saint-Georges et Ferrières-en-Brie, et dans les communes proches du 91 et du 94. Nous sommes basés à Cesson."),
     ("Travaillez-vous pour les entreprises ?", "Oui, aussi en sous-traitance pour les entreprises du bâtiment."),
     ("Puis-je envoyer des photos ?", "Oui, jusqu'à 6 photos via le formulaire de devis."),
 ]
 
 # Exemples de communes (autocomplétion du formulaire) : nom, code postal, latitude, longitude
 DEPTS = [
-    {"code": "77", "name": "Seine-et-Marne", "communes": [
+    {"code": "77", "name": "Seine-et-Marne", "note": "Jusqu'à Serris et Bussy-Saint-Georges", "communes": [
         ("Cesson", "77240", 48.563, 2.603), ("Vert-Saint-Denis", "77240", 48.566, 2.622),
         ("Savigny-le-Temple", "77176", 48.574, 2.583), ("Nandy", "77176", 48.583, 2.563),
         ("Melun", "77000", 48.540, 2.660), ("Vaux-le-Pénil", "77000", 48.528, 2.683),
@@ -295,14 +295,16 @@ DEPTS = [
         ("Barbizon", "77630", 48.445, 2.603), ("Fontainebleau", "77300", 48.405, 2.701),
         ("Avon", "77210", 48.408, 2.725), ("Saint-Fargeau-Ponthierry", "77310", 48.533, 2.543),
         ("Moret-sur-Loing", "77250", 48.372, 2.817), ("Pontault-Combault", "77340", 48.801, 2.607),
-        ("Ozoir-la-Ferrière", "77330", 48.763, 2.668), ("Roissy-en-Brie", "77680", 48.791, 2.651)]},
-    {"code": "91", "name": "Essonne", "communes": [
+        ("Ozoir-la-Ferrière", "77330", 48.763, 2.668), ("Roissy-en-Brie", "77680", 48.791, 2.651),
+        ("Tournan-en-Brie", "77220", 48.740, 2.768), ("Ferrières-en-Brie", "77164", 48.823, 2.710),
+        ("Bussy-Saint-Georges", "77600", 48.841, 2.701), ("Serris", "77700", 48.857, 2.786)]},
+    {"code": "91", "name": "Essonne", "note": "Évry, Corbeil, Yerres et alentours", "communes": [
         ("Saint-Pierre-du-Perray", "91280", 48.612, 2.507), ("Corbeil-Essonnes", "91100", 48.607, 2.483),
         ("Évry-Courcouronnes", "91000", 48.629, 2.440), ("Mennecy", "91540", 48.566, 2.437),
         ("Étiolles", "91450", 48.633, 2.480), ("Soisy-sur-Seine", "91450", 48.648, 2.453),
         ("Yerres", "91330", 48.718, 2.493), ("Brunoy", "91800", 48.697, 2.504),
         ("Draveil", "91210", 48.685, 2.414), ("Le Coudray-Montceaux", "91830", 48.564, 2.500)]},
-    {"code": "94", "name": "Val-de-Marne", "communes": [
+    {"code": "94", "name": "Val-de-Marne", "note": "Créteil, Sucy, Boissy et alentours", "communes": [
         ("Villeneuve-Saint-Georges", "94190", 48.732, 2.449), ("Limeil-Brévannes", "94450", 48.745, 2.488),
         ("Boissy-Saint-Léger", "94470", 48.751, 2.511), ("Sucy-en-Brie", "94370", 48.770, 2.522),
         ("Mandres-les-Roses", "94520", 48.706, 2.545), ("Santeny", "94440", 48.727, 2.573),
