@@ -787,3 +787,23 @@ input[type="range"].surface { width: 100%; height: 36px; margin: 4px 0 0; -webki
 .idf .city.paris text { font-size: 22px; }
 .idf .dep-num { font-size: 46px; }
 @media (max-width: 600px) { .idf .city.town text { font-size: 26px; } .idf .city.home text { font-size: 32px; } }
+
+/* ---------- Photos du chantier ---------- */
+.work-photo { margin: 0; border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--shadow-lg); background: #ddd; }
+.work-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.chantier-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 7vw, 104px); align-items: center; }
+.chantier-photos { position: relative; padding: 0 22% 12% 0; }
+.chantier-photos .main { aspect-ratio: 3 / 4; }
+.chantier-photos .side { position: absolute; right: 0; bottom: 0; width: 46%; aspect-ratio: 3 / 4; border: 6px solid var(--white); }
+.chantier-photos .side img { object-position: 70% 50%; }
+.chantier-text h2 { margin-bottom: 18px; }
+.chantier-text p { max-width: 46ch; margin-bottom: 26px; }
+.work-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.work-strip .work-photo { aspect-ratio: 3 / 4; }
+.scope-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 28px; align-items: start; }
+.scope-wrap .scope { grid-template-columns: 1fr 1fr; }
+.scope-photo { aspect-ratio: 3 / 4; position: sticky; top: 110px; }
+@media (max-width: 1000px) { .scope-wrap { grid-template-columns: 1fr; } .scope-photo { position: static; max-width: 420px; } }
+@media (max-width: 860px) { .chantier-grid { grid-template-columns: 1fr; } .chantier-photos { max-width: 460px; } }
+@media (max-width: 640px) { .scope-wrap .scope { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .work-strip { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; } .work-strip .work-photo { scroll-snap-align: start; } }

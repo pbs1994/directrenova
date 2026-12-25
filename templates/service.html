@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_macros.html" import icon, picture, svc_icon, ba_card %}
+{% from "_macros.html" import icon, picture, svc_icon, ba_card, work %}
 {% block main %}
 <section class="banner" aria-labelledby="svc-title">
   <div class="banner-bg">{{ picture(svc.photo, "", sizes="100vw", loading="eager", extra='fetchpriority="high"') }}</div>
@@ -17,10 +17,14 @@
 <section class="section soft" aria-labelledby="scope-title">
   <div class="wrap">
     <div class="head"><h2 id="scope-title">Ce que comprend la prestation</h2></div>
+    {% set wp = {"platrerie-isolation": ["chantier-cloison-1", "Mr Pastor fixe l'ossature métallique d'une cloison", 920, 1600], "renovation-salle-de-bains": ["chantier-sdb", "Mr Pastor installe l'alimentation d'une salle de bains", 1200, 1600]}.get(svc.slug) %}
+    <div{% if wp %} class="scope-wrap"{% endif %}>
     <ul class="scope">
       {% for it in svc.includes %}<li><span class="scope-ico">{{ icon("check") }}</span><div><h3>{{ it[0] }}</h3><p>{{ it[1] }}</p></div></li>
       {% endfor %}
     </ul>
+    {% if wp %}{{ work(wp[0], wp[1], wp[2], wp[3], sizes="(max-width: 860px) 100vw, 380px", cls="scope-photo") }}{% endif %}
+    </div>
   </div>
 </section>
 

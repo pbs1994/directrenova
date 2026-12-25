@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_macros.html" import icon, picture, svc_icon, ba_card %}
+{% from "_macros.html" import icon, picture, svc_icon, ba_card, work %}
 {% block main %}
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero-bg">
@@ -48,6 +48,21 @@
       <h2 id="services-title">Nos services</h2>
     </div>
     {% include "_cards.html" %}
+  </div>
+</section>
+
+<section class="section chantier" aria-labelledby="chantier-title">
+  <div class="wrap chantier-grid">
+    <div class="chantier-photos">
+      {{ work("chantier-sdb", "Mr Pastor installe l'alimentation d'une salle de bains", 1200, 1600, sizes="(max-width: 860px) 70vw, 400px", cls="main") }}
+      {{ work("chantier-cloison-2", "Mr Pastor monte une cloison en plaques de plâtre", 1021, 1600, sizes="(max-width: 860px) 45vw, 260px", cls="side") }}
+    </div>
+    <div class="chantier-text">
+      <span class="bar" aria-hidden="true"></span>
+      <h2 id="chantier-title">Sur le chantier, en personne</h2>
+      <p>Cloisons, plomberie, carrelage, peinture : je suis présent sur vos travaux, du démontage aux finitions.</p>
+      <a class="btn btn-line" href="/realisations/">Voir nos réalisations</a>
+    </div>
   </div>
 </section>
 

@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_macros.html" import icon, picture %}
+{% from "_macros.html" import icon, picture, work %}
 {% block main %}
 <section class="page-hero">
   <div class="wrap">
@@ -23,6 +23,18 @@
     </div>
   </div>
 </section>
+
+<section class="section" aria-labelledby="terrain-title">
+  <div class="wrap">
+    <div class="head"><h2 id="terrain-title">Sur le chantier</h2></div>
+    <div class="work-strip">
+      {{ work("chantier-cloison-1", "Mr Pastor fixe l'ossature métallique d'une cloison", 920, 1600, sizes="(max-width: 760px) 100vw, 400px") }}
+      {{ work("chantier-sdb", "Mr Pastor installe l'alimentation d'une salle de bains", 1200, 1600, sizes="(max-width: 760px) 100vw, 400px") }}
+      {{ work("chantier-cloison-2", "Mr Pastor monte une cloison en plaques de plâtre", 1021, 1600, sizes="(max-width: 760px) 100vw, 400px") }}
+    </div>
+  </div>
+</section>
+
 
 
 {% include "_pro.html" %}

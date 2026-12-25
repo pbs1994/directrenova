@@ -47,3 +47,7 @@
   <figcaption><strong>{{ p.t }}</strong>{{ p.d }}</figcaption>
 </figure>
 {%- endmacro %}
+
+{% macro work(name, alt, w, h, sizes="(max-width: 860px) 100vw, 440px", cls="") -%}
+<figure class="work-photo {{ cls }}"><img src="/assets/img/equipe/{{ name }}.webp" srcset="/assets/img/equipe/{{ name }}-600.webp 600w, /assets/img/equipe/{{ name }}.webp {{ w }}w" sizes="{{ sizes }}" width="{{ w }}" height="{{ h }}" alt="{{ alt }}" loading="lazy" decoding="async"></figure>
+{%- endmacro %}
